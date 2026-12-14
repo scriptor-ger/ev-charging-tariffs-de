@@ -1,0 +1,64 @@
+name: Tarifänderung melden
+description: Ein Preis hat sich geändert, ein Tarif fehlt oder wurde eingestellt.
+title: "[Tarif] "
+labels: ["tarifaenderung"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Danke für deine Hilfe! Ohne Link zur offiziellen Preisseite des Anbieters können wir
+        die Änderung leider nicht übernehmen.
+  - type: dropdown
+    id: art
+    attributes:
+      label: Art der Änderung
+      options:
+        - Preis geändert
+        - Neuer Tarif
+        - Tarif eingestellt
+        - Aktion (zeitlich begrenzt)
+        - Sonstiges
+    validations:
+      required: true
+  - type: input
+    id: anbieter
+    attributes:
+      label: Anbieter
+      placeholder: z. B. EnBW
+    validations:
+      required: true
+  - type: input
+    id: tarif
+    attributes:
+      label: Tarif
+      placeholder: z. B. mobility+ M
+    validations:
+      required: true
+  - type: input
+    id: grundgebuehr
+    attributes:
+      label: Grundgebühr pro Monat (€)
+      placeholder: z. B. 5,99 oder 0
+  - type: input
+    id: preis
+    attributes:
+      label: Preis pro kWh (€)
+      placeholder: z. B. 0,46
+  - type: input
+    id: gueltig_ab
+    attributes:
+      label: Gültig ab
+      placeholder: z. B. 01.01.2027
+  - type: input
+    id: quelle
+    attributes:
+      label: Offizielle Quelle (Link)
+      description: Preisseite oder Preisblatt des Anbieters, auf der der Preis steht.
+      placeholder: https://
+    validations:
+      required: true
+  - type: textarea
+    id: hinweise
+    attributes:
+      label: Weitere Hinweise
+      description: z. B. Leistungsgrenze, Transaktionsgebühr, nur für Mitglieder.
