@@ -16,7 +16,7 @@ Alle Angaben ohne Gewähr. Maßgeblich sind immer die Preise des jeweiligen Anbi
 Die aktuelle Liste wird nach jeder Änderung automatisch veröffentlicht:
 
 ```
-https://scriptor-ger.github.io/ev-charging-tariffs-de/tariffs-v2.json
+https://ev-tariffs.moritzclauss.de/tariffs-v2.json
 ```
 
 Die Datei unterstützt `ETag` bzw. `If-None-Match`. Bitte nicht öfter als einmal pro Stunde
@@ -138,7 +138,7 @@ All information without guarantee. The provider's own prices always prevail.
 The current list is published automatically after every change:
 
 ```
-https://scriptor-ger.github.io/ev-charging-tariffs-de/tariffs-v2.json
+https://ev-tariffs.moritzclauss.de/tariffs-v2.json
 ```
 
 The file supports `ETag` / `If-None-Match`. Please fetch it no more than once an hour; the
