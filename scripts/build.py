@@ -111,6 +111,21 @@ def validate(data, today):
         if not isinstance(tariff.get("minimum_price"), bool):
             errors.append(f"{where}.minimum_price: true oder false erwartet")
 
+        ac = tariff.get("ac")
+        if ac is not None:
+            if not isinstance(ac, dict) or not isinstance(ac.get("available"), bool):
+                errors.append(f"{where}.ac: Objekt mit available (true/false) oder null erwartet")
+            else:
+                check_money(ac.get("price_per_kwh"), f"{where}.ac.price_per_kwh", errors, maximum=10, allow_none=True)
+                if not isinstance(ac.get("minimum_price"), bool):
+                    errors.append(f"{where}.ac.minimum_price: true oder false erwartet")
+                if ac.get("note") is not None and not (isinstance(ac["note"], str) and ac["note"]):
+                    errors.append(f"{where}.ac.note: Text oder null erwartet")
+                if not ac["available"] and (ac.get("price_per_kwh") is not None or ac.get("minimum_price")):
+                    errors.append(f"{where}.ac: ohne AC (available false) weder Preis noch minimum_price")
+                if ac["available"] and ac.get("price_per_kwh") is None and not ac.get("note"):
+                    errors.append(f"{where}.ac: ohne festen AC-Preis einen Hinweis (note) angeben")
+
         note = tariff.get("note")
         if note is not None and (not note.get("text") or note.get("target") not in ("tariff_name", "price", "monthly")):
             errors.append(f"{where}.note: text und target (tariff_name, price, monthly) erwartet")
@@ -127,10 +142,13 @@ def validate(data, today):
                 warnings.append(f"{where}: Aktion seit {end.isoformat()} abgelaufen – entfernen?")
             if start and end and start > end:
                 errors.append(f"{where}.promotion: valid_from liegt nach valid_until")
-            if promotion.get("monthly_fee") is None and promotion.get("price_per_kwh") is None:
-                errors.append(f"{where}.promotion: monthly_fee oder price_per_kwh angeben")
+            if all(promotion.get(k) is None for k in ("monthly_fee", "price_per_kwh", "price_per_kwh_ac")):
+                errors.append(f"{where}.promotion: monthly_fee, price_per_kwh oder price_per_kwh_ac angeben")
+            if promotion.get("price_per_kwh_ac") is not None and not (ac or {}).get("price_per_kwh"):
+                errors.append(f"{where}.promotion.price_per_kwh_ac: nur mit regulärem AC-Preis (ac.price_per_kwh)")
             check_money(promotion.get("monthly_fee"), f"{where}.promotion.monthly_fee", errors, maximum=1000, allow_none=True)
             check_money(promotion.get("price_per_kwh"), f"{where}.promotion.price_per_kwh", errors, maximum=10, allow_none=True)
+            check_money(promotion.get("price_per_kwh_ac"), f"{where}.promotion.price_per_kwh_ac", errors, maximum=10, allow_none=True)
 
         check_url(tariff.get("source_url"), f"{where}.source_url", errors)
         checked_at = parse_date(tariff.get("checked_at"), f"{where}.checked_at", errors)
@@ -154,6 +172,7 @@ def export(data):
         promotion = tariff.get("promotion")
         monthly = tariff["monthly_fee"]
         price = tariff["price_per_kwh"]
+        ac = tariff.get("ac")
         entry = {
             "id": tariff["id"],
             "provider_id": provider["id"],
@@ -172,12 +191,21 @@ def export(data):
             "minimum_price": tariff["minimum_price"],
             "promotion": None,
             "footnote": tariff.get("note"),
+            # AC-Laden: ac_available ist null, wenn dazu nichts bekannt ist. Ist AC möglich,
+            # aber price_ac null, hängt der Preis von der Ladesäule ab (siehe ac_footnote).
+            "ac_available": ac["available"] if ac else None,
+            "price_ac": ac.get("price_per_kwh") if ac else None,
+            "normal_price_ac": None,
+            "ac_minimum_price": bool(ac and ac.get("minimum_price")),
+            "ac_footnote": ac.get("note") if ac else None,
         }
         if promotion:
             if promotion.get("monthly_fee") is not None:
                 entry["monthly"], entry["normal_monthly"] = promotion["monthly_fee"], monthly
             if promotion.get("price_per_kwh") is not None:
                 entry["price"], entry["normal_price"] = promotion["price_per_kwh"], price
+            if promotion.get("price_per_kwh_ac") is not None:
+                entry["price_ac"], entry["normal_price_ac"] = promotion["price_per_kwh_ac"], ac["price_per_kwh"]
             entry["promotion"] = {
                 "name": promotion["name"],
                 "valid_from": promotion.get("valid_from") or UNKNOWN_PROMOTION_START,
