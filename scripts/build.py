@@ -53,6 +53,19 @@ def check_url(value, field, errors):
         errors.append(f"{field}: https-Adresse oder null erwartet, gefunden: {value!r}")
 
 
+def check_range(prices, where, errors):
+    """Preisspanne: price_per_kwh ist der niedrigste, price_per_kwh_max der höchste Preis."""
+    high = prices.get("price_per_kwh_max")
+    if high is None:
+        return
+    check_money(high, f"{where}.price_per_kwh_max", errors, maximum=10)
+    low = prices.get("price_per_kwh")
+    if not isinstance(low, (int, float)) or not isinstance(high, (int, float)) or high <= low:
+        errors.append(f"{where}.price_per_kwh_max: muss größer als price_per_kwh sein")
+    if not prices.get("minimum_price"):
+        errors.append(f"{where}: bei einer Preisspanne minimum_price auf true setzen")
+
+
 def validate(data, today):
     errors, warnings = [], []
 
@@ -104,6 +117,7 @@ def validate(data, today):
             warnings.append(f"{where}: pricing_model {tariff.get('pricing_model')!r} ist kein einfaches Modell aus Grundgebühr und kWh-Preis")
         check_money(tariff.get("monthly_fee"), f"{where}.monthly_fee", errors, maximum=1000)
         check_money(tariff.get("price_per_kwh"), f"{where}.price_per_kwh", errors, maximum=10)
+        check_range(tariff, where, errors)
         check_money(tariff.get("transaction_fee"), f"{where}.transaction_fee", errors, maximum=100, allow_none=True)
         max_power = tariff.get("max_power_kw")
         if max_power is not None and (isinstance(max_power, bool) or not isinstance(max_power, (int, float)) or max_power <= 0):
@@ -117,6 +131,7 @@ def validate(data, today):
                 errors.append(f"{where}.ac: Objekt mit available (true/false) oder null erwartet")
             else:
                 check_money(ac.get("price_per_kwh"), f"{where}.ac.price_per_kwh", errors, maximum=10, allow_none=True)
+                check_range(ac, f"{where}.ac", errors)
                 if not isinstance(ac.get("minimum_price"), bool):
                     errors.append(f"{where}.ac.minimum_price: true oder false erwartet")
                 if ac.get("note") is not None and not (isinstance(ac["note"], str) and ac["note"]):
@@ -144,6 +159,10 @@ def validate(data, today):
                 errors.append(f"{where}.promotion: valid_from liegt nach valid_until")
             if all(promotion.get(k) is None for k in ("monthly_fee", "price_per_kwh", "price_per_kwh_ac")):
                 errors.append(f"{where}.promotion: monthly_fee, price_per_kwh oder price_per_kwh_ac angeben")
+            if promotion.get("price_per_kwh") is not None and tariff.get("price_per_kwh_max") is not None:
+                errors.append(f"{where}.promotion.price_per_kwh: nicht zusammen mit einer Preisspanne")
+            if promotion.get("price_per_kwh_ac") is not None and (ac or {}).get("price_per_kwh_max") is not None:
+                errors.append(f"{where}.promotion.price_per_kwh_ac: nicht zusammen mit einer AC-Preisspanne")
             if promotion.get("price_per_kwh_ac") is not None and not (ac or {}).get("price_per_kwh"):
                 errors.append(f"{where}.promotion.price_per_kwh_ac: nur mit regulärem AC-Preis (ac.price_per_kwh)")
             check_money(promotion.get("monthly_fee"), f"{where}.promotion.monthly_fee", errors, maximum=1000, allow_none=True)
@@ -186,6 +205,7 @@ def export(data):
             "monthly": monthly,
             "normal_monthly": None,
             "price": price,
+            "price_max": tariff.get("price_per_kwh_max"),
             "normal_price": None,
             "transaction_fee": tariff.get("transaction_fee"),
             "minimum_price": tariff["minimum_price"],
@@ -195,6 +215,7 @@ def export(data):
             # aber price_ac null, hängt der Preis von der Ladesäule ab (siehe ac_footnote).
             "ac_available": ac["available"] if ac else None,
             "price_ac": ac.get("price_per_kwh") if ac else None,
+            "price_ac_max": ac.get("price_per_kwh_max") if ac else None,
             "normal_price_ac": None,
             "ac_minimum_price": bool(ac and ac.get("minimum_price")),
             "ac_footnote": ac.get("note") if ac else None,

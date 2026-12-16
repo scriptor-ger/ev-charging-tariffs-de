@@ -54,10 +54,11 @@ abrufen, die Liste ändert sich selten.
 | `max_power_kw` | Gilt nur bis zu dieser Ladeleistung (z. B. `50`), sonst `null`. |
 | `pricing_model` | Derzeit immer `simple_kwh_v1` (Grundgebühr + Preis pro kWh). |
 | `monthly_fee` | Reguläre Grundgebühr pro Monat in €, `0` wenn keine. |
-| `price_per_kwh` | Regulärer Preis pro kWh in €. |
+| `price_per_kwh` | Regulärer Preis pro kWh in € (DC). Bei einer Preisspanne der niedrigste Preis. |
+| `price_per_kwh_max` | Höchster Preis bei einer Preisspanne (z. B. dynamische Preise), sonst `null`. Dann ist `minimum_price` `true`. |
 | `transaction_fee` | Gebühr pro Ladevorgang in €, sonst `null`. |
 | `minimum_price` | `true`, wenn der Preis ein „ab“-Preis ist und an der Säule höher sein kann. |
-| `ac` | AC-Laden (Normalladen), `null` wenn dazu nichts bekannt ist. Objekt mit `available` (`false` = kein AC-Laden möglich), `price_per_kwh` (AC-Preis pro kWh in €, `null` wenn der Preis von der Ladesäule abhängt), `minimum_price` („ab“-Preis wie oben) und `note` (Hinweis oder `null`). Ohne festen AC-Preis ist `note` Pflicht. |
+| `ac` | AC-Laden (Normalladen), `null` wenn dazu nichts bekannt ist. Objekt mit `available` (`false` = kein AC-Laden möglich), `price_per_kwh` (AC-Preis pro kWh in €, `null` wenn der Preis von der Ladesäule abhängt), `price_per_kwh_max` (höchster AC-Preis bei einer Spanne, sonst `null`), `minimum_price` („ab“-Preis wie oben) und `note` (Hinweis oder `null`). Ohne festen AC-Preis ist `note` Pflicht. |
 | `promotion` | Zeitlich begrenzte Aktion mit `name`, `valid_from` (oder `null`), `valid_until` und den Aktionspreisen `monthly_fee` / `price_per_kwh` / `price_per_kwh_ac` (fehlt oder `null` = unverändert). Sonst `null`. |
 | `note` | Hinweis mit `text` und `target` (`tariff_name`, `price` oder `monthly`), sonst `null`. |
 | `source_url` | Offizielle Quelle, die den Preis belegt. |
@@ -73,7 +74,7 @@ gesetzt und bestimmt die Revision der veröffentlichten Datei.
 | `schema_version` | Version des Formats, derzeit `2`. |
 | `revision` | Stand der Liste als Zahl (JJJJMMTT). |
 | `generated_at` | Zeitpunkt des Stands (ISO 8601). |
-| `data[]` | Ein Eintrag pro Tarif mit `id`, `provider_id`, `provider`, `tariff`, `url`, `max_power_kw`, `pricing_model`, `monthly`, `normal_monthly`, `price`, `normal_price`, `transaction_fee`, `minimum_price`, `promotion` (`name`, `valid_from`, `valid_until`), `footnote` (`text`, `target`) sowie für AC `ac_available`, `price_ac`, `normal_price_ac`, `ac_minimum_price` und `ac_footnote`. |
+| `data[]` | Ein Eintrag pro Tarif mit `id`, `provider_id`, `provider`, `tariff`, `url`, `max_power_kw`, `pricing_model`, `monthly`, `normal_monthly`, `price`, `price_max`, `normal_price`, `transaction_fee`, `minimum_price`, `promotion` (`name`, `valid_from`, `valid_until`), `footnote` (`text`, `target`) sowie für AC `ac_available`, `price_ac`, `price_ac_max`, `normal_price_ac`, `ac_minimum_price` und `ac_footnote`. |
 
 Läuft eine Aktion, stehen in `monthly` / `price` die Aktionspreise und in
 `normal_monthly` / `normal_price` die regulären Preise. Ob die Aktion gerade gilt, ergibt
@@ -81,7 +82,8 @@ sich aus `valid_from` und `valid_until`. Für AC gilt dasselbe mit `price_ac` / 
 
 `price` gilt für DC (Schnellladen). AC-Angaben: `ac_available` ist `true`, `false` (kein
 AC-Laden) oder `null` (unbekannt). Ist AC möglich, aber `price_ac` `null`, hängt der Preis
-von der Ladesäule ab; `ac_footnote` erklärt das. Die AC-Felder sind neu und optional, ältere
+von der Ladesäule ab; `ac_footnote` erklärt das. `price_max` / `price_ac_max` sind bei einer
+Preisspanne der höchste Preis, sonst `null`. Die AC-Felder sind neu und optional, ältere
 Leser der Datei können sie ignorieren.
 
 ### Regeln
@@ -182,10 +184,11 @@ list changes rarely.
 | `max_power_kw` | Applies only up to this charging power (e.g. `50`), otherwise `null`. |
 | `pricing_model` | Currently always `simple_kwh_v1` (monthly fee + price per kWh). |
 | `monthly_fee` | Regular monthly fee in €, `0` if none. |
-| `price_per_kwh` | Regular price per kWh in €. |
+| `price_per_kwh` | Regular price per kWh in € (DC). For a price range, the lowest price. |
+| `price_per_kwh_max` | Highest price of a price range (e.g. dynamic pricing), otherwise `null`. `minimum_price` is then `true`. |
 | `transaction_fee` | Fee per charging session in €, otherwise `null`. |
 | `minimum_price` | `true` if the price is a “from” price and can be higher at the charger. |
-| `ac` | AC (normal) charging, `null` if unknown. Object with `available` (`false` = no AC charging), `price_per_kwh` (AC price per kWh in €, `null` if the price depends on the charger), `minimum_price` (“from” price as above) and `note` (note or `null`). Without a fixed AC price, `note` is required. |
+| `ac` | AC (normal) charging, `null` if unknown. Object with `available` (`false` = no AC charging), `price_per_kwh` (AC price per kWh in €, `null` if the price depends on the charger), `price_per_kwh_max` (highest AC price of a range, otherwise `null`), `minimum_price` (“from” price as above) and `note` (note or `null`). Without a fixed AC price, `note` is required. |
 | `promotion` | Limited-time offer with `name`, `valid_from` (or `null`), `valid_until` and the promotional prices `monthly_fee` / `price_per_kwh` / `price_per_kwh_ac` (missing or `null` = unchanged). Otherwise `null`. |
 | `note` | Note with `text` and `target` (`tariff_name`, `price` or `monthly`), otherwise `null`. |
 | `source_url` | Official source that confirms the price. |
@@ -201,7 +204,7 @@ determines the revision of the published file.
 | `schema_version` | Format version, currently `2`. |
 | `revision` | Version of the list as a number (YYYYMMDD). |
 | `generated_at` | Timestamp of the version (ISO 8601). |
-| `data[]` | One entry per tariff with `id`, `provider_id`, `provider`, `tariff`, `url`, `max_power_kw`, `pricing_model`, `monthly`, `normal_monthly`, `price`, `normal_price`, `transaction_fee`, `minimum_price`, `promotion` (`name`, `valid_from`, `valid_until`), `footnote` (`text`, `target`) and, for AC, `ac_available`, `price_ac`, `normal_price_ac`, `ac_minimum_price` and `ac_footnote`. |
+| `data[]` | One entry per tariff with `id`, `provider_id`, `provider`, `tariff`, `url`, `max_power_kw`, `pricing_model`, `monthly`, `normal_monthly`, `price`, `price_max`, `normal_price`, `transaction_fee`, `minimum_price`, `promotion` (`name`, `valid_from`, `valid_until`), `footnote` (`text`, `target`) and, for AC, `ac_available`, `price_ac`, `price_ac_max`, `normal_price_ac`, `ac_minimum_price` and `ac_footnote`. |
 
 During a promotion, `monthly` / `price` hold the promotional prices and `normal_monthly` /
 `normal_price` the regular ones. Whether the promotion currently applies follows from
@@ -209,7 +212,8 @@ During a promotion, `monthly` / `price` hold the promotional prices and `normal_
 
 `price` is the DC (fast charging) price. AC fields: `ac_available` is `true`, `false` (no AC
 charging) or `null` (unknown). If AC is possible but `price_ac` is `null`, the price depends on
-the charger; `ac_footnote` explains this. The AC fields are new and optional; older readers of
+the charger; `ac_footnote` explains this. `price_max` / `price_ac_max` hold the highest price
+of a price range, otherwise `null`. The AC fields are new and optional; older readers of
 the file can ignore them.
 
 ### Rules

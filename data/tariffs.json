@@ -137,11 +137,13 @@
       "pricing_model": "simple_kwh_v1",
       "monthly_fee": 0,
       "price_per_kwh": 0.55,
+      "price_per_kwh_max": null,
       "transaction_fee": null,
       "minimum_price": false,
       "ac": {
         "available": true,
         "price_per_kwh": 0.55,
+        "price_per_kwh_max": null,
         "minimum_price": false,
         "note": null
       },
@@ -161,13 +163,15 @@
       "pricing_model": "simple_kwh_v1",
       "monthly_fee": 9.99,
       "price_per_kwh": 0.39,
+      "price_per_kwh_max": null,
       "transaction_fee": null,
       "minimum_price": false,
       "ac": {
         "available": true,
         "price_per_kwh": 0.48,
+        "price_per_kwh_max": 0.6,
         "minimum_price": true,
-        "note": "0,48–0,60 € je nach Ladesäule."
+        "note": "Preis je nach Ladesäule."
       },
       "promotion": {
         "name": "Allego-Cashback: an 250 teilnehmenden Ladestationen mit der App bezahlen und 20 Cent Cashback pro kWh für spätere Ladevorgänge bekommen",
@@ -188,18 +192,20 @@
       "pricing_model": "simple_kwh_v1",
       "monthly_fee": 0,
       "price_per_kwh": 0.59,
+      "price_per_kwh_max": null,
       "transaction_fee": null,
       "minimum_price": false,
       "ac": {
         "available": true,
         "price_per_kwh": 0.48,
+        "price_per_kwh_max": 0.6,
         "minimum_price": true,
-        "note": "0,48–0,60 € je nach Ladesäule."
+        "note": "Preis je nach Ladesäule."
       },
       "promotion": {
         "name": "Allego-Cashback: an 250 teilnehmenden Ladestationen mit der App bezahlen und 20 Cent Cashback pro kWh für spätere Ladevorgänge bekommen",
         "valid_from": null,
-        "valid_until": "2026-10-31",
+        "valid_until": "2026-12-31",
         "monthly_fee": null,
         "price_per_kwh": 0.39
       },
@@ -215,11 +221,13 @@
       "pricing_model": "simple_kwh_v1",
       "monthly_fee": 0,
       "price_per_kwh": 0.69,
+      "price_per_kwh_max": null,
       "transaction_fee": null,
       "minimum_price": false,
       "ac": {
         "available": true,
         "price_per_kwh": 0.59,
+        "price_per_kwh_max": null,
         "minimum_price": false,
         "note": null
       },
@@ -236,11 +244,13 @@
       "pricing_model": "simple_kwh_v1",
       "monthly_fee": 0,
       "price_per_kwh": 0.79,
+      "price_per_kwh_max": null,
       "transaction_fee": null,
       "minimum_price": false,
       "ac": {
         "available": true,
         "price_per_kwh": 0.59,
+        "price_per_kwh_max": null,
         "minimum_price": false,
         "note": null
       },
@@ -257,11 +267,13 @@
       "pricing_model": "simple_kwh_v1",
       "monthly_fee": 2.99,
       "price_per_kwh": 0.46,
+      "price_per_kwh_max": null,
       "transaction_fee": null,
       "minimum_price": false,
       "ac": {
         "available": true,
         "price_per_kwh": 0.41,
+        "price_per_kwh_max": null,
         "minimum_price": false,
         "note": null
       },
@@ -278,11 +290,13 @@
       "pricing_model": "simple_kwh_v1",
       "monthly_fee": 2.99,
       "price_per_kwh": 0.54,
+      "price_per_kwh_max": null,
       "transaction_fee": null,
       "minimum_price": false,
       "ac": {
         "available": true,
         "price_per_kwh": 0.41,
+        "price_per_kwh_max": null,
         "minimum_price": false,
         "note": null
       },
@@ -299,11 +313,13 @@
       "pricing_model": "simple_kwh_v1",
       "monthly_fee": 0,
       "price_per_kwh": 0.52,
+      "price_per_kwh_max": null,
       "transaction_fee": null,
       "minimum_price": false,
       "ac": {
         "available": true,
         "price_per_kwh": 0.47,
+        "price_per_kwh_max": null,
         "minimum_price": false,
         "note": null
       },
@@ -320,11 +336,13 @@
       "pricing_model": "simple_kwh_v1",
       "monthly_fee": 0,
       "price_per_kwh": 0.62,
+      "price_per_kwh_max": null,
       "transaction_fee": null,
       "minimum_price": false,
       "ac": {
         "available": true,
         "price_per_kwh": 0.47,
+        "price_per_kwh_max": null,
         "minimum_price": false,
         "note": null
       },
@@ -341,11 +359,13 @@
       "pricing_model": "simple_kwh_v1",
       "monthly_fee": 0,
       "price_per_kwh": 0.61,
+      "price_per_kwh_max": null,
       "transaction_fee": null,
       "minimum_price": false,
       "ac": {
         "available": true,
         "price_per_kwh": null,
+        "price_per_kwh_max": null,
         "minimum_price": false,
         "note": "Preis je nach Ladesäule."
       },
@@ -362,11 +382,13 @@
       "pricing_model": "simple_kwh_v1",
       "monthly_fee": 6.99,
       "price_per_kwh": 0.55,
+      "price_per_kwh_max": null,
       "transaction_fee": null,
       "minimum_price": false,
       "ac": {
         "available": true,
         "price_per_kwh": 0.5,
+        "price_per_kwh_max": null,
         "minimum_price": false,
         "note": "Preis an E.ON-Ladesäulen."
       },
@@ -376,23 +398,22 @@
       "checked_at": null
     },
     {
-      "id": "0b5d5c1c-4096-5772-946a-3112ebaa1394",
+      "id": "94a43de6-5288-41ae-9360-65539f019d5c",
       "provider": "elli",
-      "name": "IONITY Boost",
+      "name": "EnBW Boost",
       "max_power_kw": null,
       "pricing_model": "simple_kwh_v1",
-      "monthly_fee": 5.99,
-      "price_per_kwh": 0.53,
+      "monthly_fee": 3.99,
+      "price_per_kwh": 0.54,
+      "price_per_kwh_max": null,
       "transaction_fee": null,
       "minimum_price": false,
-      "ac": {
-        "available": true,
-        "price_per_kwh": null,
-        "minimum_price": false,
-        "note": "Preis je nach Ladesäule."
-      },
+      "ac": null,
       "promotion": null,
-      "note": null,
+      "note": {
+        "text": "Preis an EnBW-Ladesäulen.",
+        "target": "price"
+      },
       "source_url": null,
       "checked_at": null
     },
@@ -404,11 +425,13 @@
       "pricing_model": "simple_kwh_v1",
       "monthly_fee": 17.99,
       "price_per_kwh": 0.48,
+      "price_per_kwh_max": null,
       "transaction_fee": null,
       "minimum_price": false,
       "ac": {
         "available": true,
         "price_per_kwh": 0.52,
+        "price_per_kwh_max": null,
         "minimum_price": true,
         "note": "0,55 € bei ausgewählten Partnern."
       },
@@ -425,14 +448,33 @@
       "pricing_model": "simple_kwh_v1",
       "monthly_fee": 11.99,
       "price_per_kwh": 0.42,
+      "price_per_kwh_max": null,
       "transaction_fee": null,
       "minimum_price": false,
       "ac": {
         "available": true,
         "price_per_kwh": null,
+        "price_per_kwh_max": null,
         "minimum_price": false,
         "note": "Preis je nach Ladesäule."
       },
+      "promotion": null,
+      "note": null,
+      "source_url": null,
+      "checked_at": null
+    },
+    {
+      "id": "a149b044-ded2-409a-b73c-b1fea4310042",
+      "provider": "enbw",
+      "name": "Ad-hoc",
+      "max_power_kw": null,
+      "pricing_model": "simple_kwh_v1",
+      "monthly_fee": 0,
+      "price_per_kwh": 0.77,
+      "price_per_kwh_max": null,
+      "transaction_fee": null,
+      "minimum_price": false,
+      "ac": null,
       "promotion": null,
       "note": null,
       "source_url": null,
@@ -445,12 +487,14 @@
       "max_power_kw": null,
       "pricing_model": "simple_kwh_v1",
       "monthly_fee": 11.99,
-      "price_per_kwh": 0.39,
+      "price_per_kwh": 0.37,
+      "price_per_kwh_max": null,
       "transaction_fee": null,
       "minimum_price": false,
       "ac": {
         "available": true,
         "price_per_kwh": 0.37,
+        "price_per_kwh_max": null,
         "minimum_price": false,
         "note": null
       },
@@ -466,12 +510,14 @@
       "max_power_kw": null,
       "pricing_model": "simple_kwh_v1",
       "monthly_fee": 5.99,
-      "price_per_kwh": 0.46,
+      "price_per_kwh": 0.44,
+      "price_per_kwh_max": null,
       "transaction_fee": null,
       "minimum_price": false,
       "ac": {
         "available": true,
         "price_per_kwh": 0.44,
+        "price_per_kwh_max": null,
         "minimum_price": false,
         "note": null
       },
@@ -487,12 +533,14 @@
       "max_power_kw": null,
       "pricing_model": "simple_kwh_v1",
       "monthly_fee": 0,
-      "price_per_kwh": 0.56,
+      "price_per_kwh": 0.54,
+      "price_per_kwh_max": null,
       "transaction_fee": null,
       "minimum_price": false,
       "ac": {
         "available": true,
         "price_per_kwh": 0.54,
+        "price_per_kwh_max": null,
         "minimum_price": false,
         "note": null
       },
@@ -509,11 +557,13 @@
       "pricing_model": "simple_kwh_v1",
       "monthly_fee": 0,
       "price_per_kwh": 0.52,
+      "price_per_kwh_max": null,
       "transaction_fee": null,
       "minimum_price": false,
       "ac": {
         "available": true,
         "price_per_kwh": 0.49,
+        "price_per_kwh_max": null,
         "minimum_price": false,
         "note": null
       },
@@ -530,11 +580,13 @@
       "pricing_model": "simple_kwh_v1",
       "monthly_fee": 0,
       "price_per_kwh": 0.55,
+      "price_per_kwh_max": null,
       "transaction_fee": null,
       "minimum_price": false,
       "ac": {
         "available": true,
         "price_per_kwh": 0.49,
+        "price_per_kwh_max": null,
         "minimum_price": false,
         "note": null
       },
@@ -551,11 +603,13 @@
       "pricing_model": "simple_kwh_v1",
       "monthly_fee": 0,
       "price_per_kwh": 0.52,
+      "price_per_kwh_max": null,
       "transaction_fee": null,
       "minimum_price": false,
       "ac": {
         "available": true,
         "price_per_kwh": 0.52,
+        "price_per_kwh_max": null,
         "minimum_price": true,
         "note": "0,52 € im eigenen Netz, 0,62 € bei Partnern."
       },
@@ -570,13 +624,15 @@
       "name": "Gold Member",
       "max_power_kw": null,
       "pricing_model": "simple_kwh_v1",
-      "monthly_fee": 11.99,
+      "monthly_fee": 5.99,
       "price_per_kwh": 0.49,
+      "price_per_kwh_max": null,
       "transaction_fee": null,
       "minimum_price": false,
       "ac": {
         "available": false,
         "price_per_kwh": null,
+        "price_per_kwh_max": null,
         "minimum_price": false,
         "note": "Kein AC-Laden im eigenen Netz."
       },
@@ -593,11 +649,13 @@
       "pricing_model": "simple_kwh_v1",
       "monthly_fee": 0,
       "price_per_kwh": 0.69,
+      "price_per_kwh_max": null,
       "transaction_fee": null,
       "minimum_price": false,
       "ac": {
         "available": false,
         "price_per_kwh": null,
+        "price_per_kwh_max": null,
         "minimum_price": false,
         "note": "Kein AC-Laden im eigenen Netz."
       },
@@ -614,11 +672,13 @@
       "pricing_model": "simple_kwh_v1",
       "monthly_fee": 0,
       "price_per_kwh": 0.68,
+      "price_per_kwh_max": null,
       "transaction_fee": null,
       "minimum_price": true,
       "ac": {
         "available": false,
         "price_per_kwh": null,
+        "price_per_kwh_max": null,
         "minimum_price": false,
         "note": null
       },
@@ -635,11 +695,13 @@
       "pricing_model": "simple_kwh_v1",
       "monthly_fee": 0,
       "price_per_kwh": 0.72,
+      "price_per_kwh_max": null,
       "transaction_fee": null,
       "minimum_price": true,
       "ac": {
         "available": false,
         "price_per_kwh": null,
+        "price_per_kwh_max": null,
         "minimum_price": false,
         "note": null
       },
@@ -656,11 +718,13 @@
       "pricing_model": "simple_kwh_v1",
       "monthly_fee": 5.99,
       "price_per_kwh": 0.51,
+      "price_per_kwh_max": null,
       "transaction_fee": null,
       "minimum_price": true,
       "ac": {
         "available": false,
         "price_per_kwh": null,
+        "price_per_kwh_max": null,
         "minimum_price": false,
         "note": null
       },
@@ -677,11 +741,13 @@
       "pricing_model": "simple_kwh_v1",
       "monthly_fee": 11.99,
       "price_per_kwh": 0.41,
+      "price_per_kwh_max": null,
       "transaction_fee": null,
       "minimum_price": true,
       "ac": {
         "available": false,
         "price_per_kwh": null,
+        "price_per_kwh_max": null,
         "minimum_price": false,
         "note": null
       },
@@ -698,11 +764,13 @@
       "pricing_model": "simple_kwh_v1",
       "monthly_fee": 0,
       "price_per_kwh": 0.49,
+      "price_per_kwh_max": null,
       "transaction_fee": null,
       "minimum_price": false,
       "ac": {
         "available": false,
         "price_per_kwh": null,
+        "price_per_kwh_max": null,
         "minimum_price": false,
         "note": "Kein AC-Laden im eigenen Netz."
       },
@@ -719,16 +787,27 @@
       "pricing_model": "simple_kwh_v1",
       "monthly_fee": 0,
       "price_per_kwh": 0.62,
+      "price_per_kwh_max": null,
       "transaction_fee": null,
       "minimum_price": false,
       "ac": {
         "available": true,
         "price_per_kwh": 0.52,
+        "price_per_kwh_max": null,
         "minimum_price": true,
         "note": "Niedrigpreis. Standardpreis 0,72 €, Hochpreis 0,82 €."
       },
-      "promotion": null,
-      "note": null,
+      "promotion": {
+        "name": "IONITY-Aktion: an allen IONITY-Schnellladern 0,59 €/kWh",
+        "valid_from": "2026-12-15",
+        "valid_until": "2027-01-14",
+        "monthly_fee": null,
+        "price_per_kwh": 0.59
+      },
+      "note": {
+        "text": "Blockiergebühr beim DC-Laden: 0,10 € pro Minute ab 45 Minuten, höchstens 24 € pro Ladevorgang.",
+        "target": "price"
+      },
       "source_url": null,
       "checked_at": null
     },
@@ -740,16 +819,27 @@
       "pricing_model": "simple_kwh_v1",
       "monthly_fee": 0,
       "price_per_kwh": 0.52,
+      "price_per_kwh_max": null,
       "transaction_fee": null,
       "minimum_price": false,
       "ac": {
         "available": true,
         "price_per_kwh": 0.42,
+        "price_per_kwh_max": null,
         "minimum_price": true,
         "note": "Niedrigpreis. Standardpreis 0,62 €, Hochpreis 0,82 €."
       },
-      "promotion": null,
-      "note": null,
+      "promotion": {
+        "name": "IONITY-Aktion: an allen IONITY-Schnellladern 0,49 €/kWh",
+        "valid_from": "2026-12-15",
+        "valid_until": "2027-01-14",
+        "monthly_fee": null,
+        "price_per_kwh": 0.49
+      },
+      "note": {
+        "text": "Blockiergebühr beim DC-Laden: 0,10 € pro Minute ab 45 Minuten, höchstens 24 € pro Ladevorgang.",
+        "target": "price"
+      },
       "source_url": null,
       "checked_at": null
     },
@@ -761,11 +851,13 @@
       "pricing_model": "simple_kwh_v1",
       "monthly_fee": 0,
       "price_per_kwh": 0.57,
+      "price_per_kwh_max": null,
       "transaction_fee": null,
       "minimum_price": false,
       "ac": {
         "available": true,
         "price_per_kwh": 0.49,
+        "price_per_kwh_max": null,
         "minimum_price": false,
         "note": null
       },
@@ -782,11 +874,13 @@
       "pricing_model": "simple_kwh_v1",
       "monthly_fee": 0,
       "price_per_kwh": 0.69,
+      "price_per_kwh_max": null,
       "transaction_fee": null,
       "minimum_price": false,
       "ac": {
         "available": true,
         "price_per_kwh": 0.49,
+        "price_per_kwh_max": null,
         "minimum_price": false,
         "note": null
       },
@@ -803,11 +897,13 @@
       "pricing_model": "simple_kwh_v1",
       "monthly_fee": 0,
       "price_per_kwh": 0.56,
+      "price_per_kwh_max": null,
       "transaction_fee": null,
       "minimum_price": false,
       "ac": {
         "available": true,
         "price_per_kwh": 0.46,
+        "price_per_kwh_max": null,
         "minimum_price": false,
         "note": null
       },
@@ -824,11 +920,13 @@
       "pricing_model": "simple_kwh_v1",
       "monthly_fee": 0,
       "price_per_kwh": 0.51,
+      "price_per_kwh_max": null,
       "transaction_fee": null,
       "minimum_price": false,
       "ac": {
         "available": true,
         "price_per_kwh": 0.414,
+        "price_per_kwh_max": null,
         "minimum_price": false,
         "note": null
       },
@@ -845,11 +943,13 @@
       "pricing_model": "simple_kwh_v1",
       "monthly_fee": 0,
       "price_per_kwh": 0.79,
+      "price_per_kwh_max": null,
       "transaction_fee": null,
       "minimum_price": false,
       "ac": {
         "available": true,
         "price_per_kwh": 0.58,
+        "price_per_kwh_max": null,
         "minimum_price": false,
         "note": null
       },
@@ -865,18 +965,20 @@
       "max_power_kw": null,
       "pricing_model": "simple_kwh_v1",
       "monthly_fee": 0,
-      "price_per_kwh": 0.59,
+      "price_per_kwh": 0.52,
+      "price_per_kwh_max": 0.62,
       "transaction_fee": 0.35,
       "minimum_price": true,
       "ac": {
         "available": true,
         "price_per_kwh": 0.52,
+        "price_per_kwh_max": null,
         "minimum_price": true,
         "note": "0,52 € an Shell-Ladesäulen, ab 0,54 € im Roaming."
       },
       "promotion": null,
       "note": {
-        "text": "Mindestpreis. Der Preis an der Ladesäule kann höher ausfallen. Zusätzlich fällt eine Transaktionsgebühr von 0,35 € pro Ladevorgang an.",
+        "text": "Dynamischer Preis an Shell-Ladesäulen. Zusätzlich 0,35 € Transaktionsgebühr pro Ladevorgang. Blockiergebühr 0,15 € pro Minute ab 60 Minuten.",
         "target": "price"
       },
       "source_url": null,
@@ -889,17 +991,22 @@
       "max_power_kw": null,
       "pricing_model": "simple_kwh_v1",
       "monthly_fee": 5.99,
-      "price_per_kwh": 0.44,
+      "price_per_kwh": 0.39,
+      "price_per_kwh_max": 0.47,
       "transaction_fee": null,
       "minimum_price": true,
       "ac": {
         "available": true,
         "price_per_kwh": 0.39,
+        "price_per_kwh_max": null,
         "minimum_price": true,
         "note": "0,39 € an Shell-Ladesäulen, ab 0,54 € im Roaming."
       },
       "promotion": null,
-      "note": null,
+      "note": {
+        "text": "Dynamischer Preis an Shell-Ladesäulen. Blockiergebühr 0,15 € pro Minute ab 60 Minuten.",
+        "target": "price"
+      },
       "source_url": null,
       "checked_at": null
     },
@@ -911,15 +1018,23 @@
       "pricing_model": "simple_kwh_v1",
       "monthly_fee": 0,
       "price_per_kwh": 0.44,
+      "price_per_kwh_max": null,
       "transaction_fee": null,
       "minimum_price": true,
       "ac": {
         "available": true,
         "price_per_kwh": 0.47,
+        "price_per_kwh_max": null,
         "minimum_price": false,
         "note": "Preis im eigenen Netz."
       },
-      "promotion": null,
+      "promotion": {
+        "name": "Weihnachtsaktion: 0,39 €/kWh an Schnellladern ab 50 kW an Netto-Märkten, nicht im Roaming",
+        "valid_from": "2026-12-14",
+        "valid_until": "2026-12-31",
+        "monthly_fee": null,
+        "price_per_kwh": 0.39
+      },
       "note": null,
       "source_url": null,
       "checked_at": null
@@ -932,15 +1047,23 @@
       "pricing_model": "simple_kwh_v1",
       "monthly_fee": 0,
       "price_per_kwh": 0.49,
+      "price_per_kwh_max": null,
       "transaction_fee": null,
       "minimum_price": false,
       "ac": {
         "available": true,
         "price_per_kwh": 0.47,
+        "price_per_kwh_max": null,
         "minimum_price": false,
         "note": "Preis im eigenen Netz."
       },
-      "promotion": null,
+      "promotion": {
+        "name": "Weihnachtsaktion: 0,39 €/kWh an Schnellladern ab 50 kW an Netto-Märkten, nicht im Roaming",
+        "valid_from": "2026-12-14",
+        "valid_until": "2026-12-31",
+        "monthly_fee": null,
+        "price_per_kwh": 0.39
+      },
       "note": null,
       "source_url": null,
       "checked_at": null
@@ -953,11 +1076,13 @@
       "pricing_model": "simple_kwh_v1",
       "monthly_fee": 0,
       "price_per_kwh": 0.48,
+      "price_per_kwh_max": null,
       "transaction_fee": null,
       "minimum_price": false,
       "ac": {
         "available": true,
         "price_per_kwh": 0.48,
+        "price_per_kwh_max": null,
         "minimum_price": false,
         "note": null
       },
