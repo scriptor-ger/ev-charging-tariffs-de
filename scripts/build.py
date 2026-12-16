@@ -108,6 +108,8 @@ def validate(data, today):
             errors.append(f"{where}: unbekannter Anbieter {tariff.get('provider')!r}")
         if not tariff.get("name"):
             errors.append(f"{where}: name fehlt")
+        if "bookable" in tariff and not isinstance(tariff["bookable"], bool):
+            errors.append(f"{where}.bookable: true oder false erwartet")
         key = (tariff.get("provider"), tariff.get("name"), tariff.get("max_power_kw"))
         if key in names:
             errors.append(f"{where}: Tarif mit gleichem Namen und gleicher Leistungsgrenze doppelt")
@@ -197,6 +199,8 @@ def export(data):
             "provider_id": provider["id"],
             "provider": provider["name"],
             "tariff": tariff["name"],
+            # false: nicht mehr buchbar, gilt aber weiter für Bestandskunden.
+            "bookable": tariff.get("bookable", True),
             "url": tariff.get("source_url") or provider.get("pricing_url"),
             "max_power_kw": tariff.get("max_power_kw"),
             "pricing_model": tariff["pricing_model"],

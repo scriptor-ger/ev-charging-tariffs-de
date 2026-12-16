@@ -51,6 +51,7 @@ abrufen, die Liste ändert sich selten.
 | `id` | Feste UUID. Nie ändern, Nutzer der Liste erkennen Tarife daran wieder. Neue Tarife bekommen eine neue UUID. |
 | `provider` | `slug` des Anbieters. |
 | `name` | Tarifname ohne Leistungsgrenze. |
+| `bookable` | Optional. `false`, wenn der Tarif nicht mehr buchbar ist, für Bestandskunden aber weiter gilt. Fehlt das Feld, ist der Tarif buchbar. |
 | `max_power_kw` | Gilt nur bis zu dieser Ladeleistung (z. B. `50`), sonst `null`. |
 | `pricing_model` | Derzeit immer `simple_kwh_v1` (Grundgebühr + Preis pro kWh). |
 | `monthly_fee` | Reguläre Grundgebühr pro Monat in €, `0` wenn keine. |
@@ -74,7 +75,7 @@ gesetzt und bestimmt die Revision der veröffentlichten Datei.
 | `schema_version` | Version des Formats, derzeit `2`. |
 | `revision` | Stand der Liste als Zahl (JJJJMMTT). |
 | `generated_at` | Zeitpunkt des Stands (ISO 8601). |
-| `data[]` | Ein Eintrag pro Tarif mit `id`, `provider_id`, `provider`, `tariff`, `url`, `max_power_kw`, `pricing_model`, `monthly`, `normal_monthly`, `price`, `price_max`, `normal_price`, `transaction_fee`, `minimum_price`, `promotion` (`name`, `valid_from`, `valid_until`), `footnote` (`text`, `target`) sowie für AC `ac_available`, `price_ac`, `price_ac_max`, `normal_price_ac`, `ac_minimum_price` und `ac_footnote`. |
+| `data[]` | Ein Eintrag pro Tarif mit `id`, `provider_id`, `provider`, `tariff`, `bookable`, `url`, `max_power_kw`, `pricing_model`, `monthly`, `normal_monthly`, `price`, `price_max`, `normal_price`, `transaction_fee`, `minimum_price`, `promotion` (`name`, `valid_from`, `valid_until`), `footnote` (`text`, `target`) sowie für AC `ac_available`, `price_ac`, `price_ac_max`, `normal_price_ac`, `ac_minimum_price` und `ac_footnote`. |
 
 Läuft eine Aktion, stehen in `monthly` / `price` die Aktionspreise und in
 `normal_monthly` / `normal_price` die regulären Preise. Ob die Aktion gerade gilt, ergibt
@@ -92,7 +93,9 @@ Leser der Datei können sie ignorieren.
    werden, wenn `source_url` auf die Preisseite oder das Preisblatt des Anbieters zeigt und
    der Preis dort tatsächlich steht.
 2. **IDs nie ändern oder wiederverwenden.** Ein umbenannter Tarif behält seine ID. Ein
-   eingestellter Tarif wird gelöscht, seine ID wird nicht neu vergeben.
+   nicht mehr buchbarer Tarif, der für Bestandskunden weiter gilt, bekommt `bookable: false`
+   und bleibt in der Liste. Erst wenn er ganz endet, wird er gelöscht; seine ID wird nicht
+   neu vergeben.
 3. **Reguläre Preise in `monthly_fee` / `price_per_kwh`, Aktionspreise nur in
    `promotion`.** Abgelaufene Aktionen entfernen.
 4. **Nach jeder Änderung** `updated_at` setzen und `python3 scripts/build.py` ausführen.
@@ -181,6 +184,7 @@ list changes rarely.
 | `id` | Fixed UUID. Never change it; users of the list rely on it to recognise tariffs. New tariffs get a new UUID. |
 | `provider` | The provider's `slug`. |
 | `name` | Tariff name without the power limit. |
+| `bookable` | Optional. `false` if the tariff can no longer be booked but still applies to existing customers. If missing, the tariff is bookable. |
 | `max_power_kw` | Applies only up to this charging power (e.g. `50`), otherwise `null`. |
 | `pricing_model` | Currently always `simple_kwh_v1` (monthly fee + price per kWh). |
 | `monthly_fee` | Regular monthly fee in €, `0` if none. |
@@ -204,7 +208,7 @@ determines the revision of the published file.
 | `schema_version` | Format version, currently `2`. |
 | `revision` | Version of the list as a number (YYYYMMDD). |
 | `generated_at` | Timestamp of the version (ISO 8601). |
-| `data[]` | One entry per tariff with `id`, `provider_id`, `provider`, `tariff`, `url`, `max_power_kw`, `pricing_model`, `monthly`, `normal_monthly`, `price`, `price_max`, `normal_price`, `transaction_fee`, `minimum_price`, `promotion` (`name`, `valid_from`, `valid_until`), `footnote` (`text`, `target`) and, for AC, `ac_available`, `price_ac`, `price_ac_max`, `normal_price_ac`, `ac_minimum_price` and `ac_footnote`. |
+| `data[]` | One entry per tariff with `id`, `provider_id`, `provider`, `tariff`, `bookable`, `url`, `max_power_kw`, `pricing_model`, `monthly`, `normal_monthly`, `price`, `price_max`, `normal_price`, `transaction_fee`, `minimum_price`, `promotion` (`name`, `valid_from`, `valid_until`), `footnote` (`text`, `target`) and, for AC, `ac_available`, `price_ac`, `price_ac_max`, `normal_price_ac`, `ac_minimum_price` and `ac_footnote`. |
 
 During a promotion, `monthly` / `price` hold the promotional prices and `normal_monthly` /
 `normal_price` the regular ones. Whether the promotion currently applies follows from
@@ -220,8 +224,9 @@ the file can ignore them.
 
 1. **Every price change needs an official source.** Only set `checked_at` if `source_url`
    points to the provider's pricing page or price sheet and the price actually appears there.
-2. **Never change or reuse IDs.** A renamed tariff keeps its ID. A discontinued tariff is
-   removed and its ID is never reassigned.
+2. **Never change or reuse IDs.** A renamed tariff keeps its ID. A tariff that can no longer
+   be booked but still applies to existing customers gets `bookable: false` and stays in the
+   list. Only once it ends completely is it removed; its ID is never reassigned.
 3. **Regular prices go in `monthly_fee` / `price_per_kwh`, promotional prices only in
    `promotion`.** Remove expired promotions.
 4. **After every change**, set `updated_at` and run `python3 scripts/build.py`.
