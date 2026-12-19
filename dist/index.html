@@ -177,6 +177,7 @@ function priceGrid(period) {
 
 function issueLink(template, title, tariff, source) {
   const params = new URLSearchParams({ template, title, tarif_id: tariff.id });
+  // Vorausgefüllt wird die offizielle Preisseite des Anbieters, nicht die Quelle einer Recherche.
   if (source) params.set("quelle", source);
   return `${ISSUES}?${params}`;
 }
@@ -223,7 +224,7 @@ function tariffRow(tariff, { withProvider = false } = {}) {
     </div>
     ${priceGrid(period)}
     ${notes.map(n => `<div class="note">${n}</div>`).join("")}
-    ${REVIEW_MODE ? checkButtons(tariff, source) : ""}
+    ${REVIEW_MODE ? checkButtons(tariff, tariff.url) : ""}
   </div>`;
 }
 

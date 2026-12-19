@@ -2,9 +2,10 @@ name: Prüfung eintragen
 
 # Ein Issue „Geprüft: …“ trägt die Prüfung ein – aber nur, wenn es die Person meldet, der das
 # Repository gehört. Meldungen anderer bleiben normale Issues und werden von Hand geprüft.
+# Auch beim Bearbeiten: Wer die Quelle nach dem Absenden korrigiert, bekommt sie eingetragen.
 on:
   issues:
-    types: [opened]
+    types: [opened, edited]
 
 permissions:
   contents: write
@@ -20,10 +21,12 @@ jobs:
     if: >-
       startsWith(github.event.issue.title, 'Geprüft:')
       && github.event.issue.user.login == github.repository_owner
+      && github.actor == github.repository_owner
     runs-on: ubuntu-latest
     env:
       GH_TOKEN: ${{ github.token }}
       NUMBER: ${{ github.event.issue.number }}
+      ACTION: ${{ github.event.action }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -43,8 +46,11 @@ jobs:
             git reset -q --hard origin/main
             python3 scripts/apply_check.py
             if git diff --quiet; then
-              # Heute schon gemeldet (z. B. doppelt abgeschickt): nichts zu ändern.
-              gh issue close "$NUMBER" --comment "War heute schon als geprüft eingetragen – nichts zu tun."
+              # Heute schon mit derselben Quelle gemeldet. Beim Bearbeiten (z. B. nur der Titel) still.
+              if [ "$ACTION" = "opened" ]; then
+                gh issue comment "$NUMBER" --body "War heute schon mit dieser Quelle als geprüft eingetragen – nichts zu tun."
+                gh issue close "$NUMBER" || true
+              fi
               exit 0
             fi
             message=$(sed -n 's/^message=//p' "$GITHUB_OUTPUT" | tail -1)
@@ -53,7 +59,10 @@ jobs:
             if git push -q origin HEAD:main; then
               # Pushes mit dem Workflow-Token starten keine Workflows; Veröffentlichen ausdrücklich anstoßen.
               gh workflow run pruefen-und-veroeffentlichen.yml --ref main
-              gh issue close "$NUMBER" --comment "$message Wird in wenigen Minuten veröffentlicht."
+              source=$(sed -n 's/^source=//p' "$GITHUB_OUTPUT" | tail -1)
+              gh issue comment "$NUMBER" --body "$message Quelle: $source – wird in wenigen Minuten veröffentlicht."
+              # Bei einer bearbeiteten Meldung ist das Issue meist schon geschlossen.
+              gh issue close "$NUMBER" || true
               exit 0
             fi
             sleep $((attempt * 5))

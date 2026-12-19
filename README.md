@@ -174,6 +174,7 @@ Regelmäßiges Abgleichen mit den Preisseiten der Anbieter, direkt im Browser:
    setzt beim heutigen Preisabschnitt `checked_by` auf `human`, `checked_at` auf heute und die
    Quelle, veröffentlicht die Liste und schließt das Issue.
 5. **Weicht ab:** öffnet ein Issue „Abweichung“. Das wird von Hand übernommen.
+6. **Quelle falsch eingetragen?** Das Issue bearbeiten und den Link korrigieren; der Workflow trägt die neue Quelle ein.
 
 Automatisch eingetragen werden nur Issues des Repository-Eigentümers. Meldungen anderer
 bleiben normale Issues und werden von Hand geprüft. `?pruefen` blendet nur die Knöpfe ein und
@@ -378,6 +379,7 @@ Regular comparison with the providers' pricing pages, right in the browser:
    `checked_by` to `human`, `checked_at` to today and the source on the current price period,
    publishes the list and closes the issue.
 5. **Weicht ab** (differs): opens an issue “Abweichung”, which is handled by hand.
+6. **Wrong source?** Edit the issue and correct the link; the workflow records the new source.
 
 Only issues opened by the repository owner are recorded automatically. Reports by others stay
 ordinary issues and are reviewed by hand. `?pruefen` only shows the buttons and is not a

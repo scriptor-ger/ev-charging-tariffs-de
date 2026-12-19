@@ -73,6 +73,7 @@ def main():
     if output:
         with open(output, "a", encoding="utf-8") as file:
             file.write(f"message={message}\n")
+            file.write(f"source={source}\n")
 
 
 if __name__ == "__main__":

@@ -331,7 +331,8 @@ def export(data):
             # Letzter Monat des Tarifs; danach gilt er für niemanden mehr.
             "ended_at": tariff.get("ended_at"),
             "successor_id": tariff.get("successor_id"),
-            "url": latest_source or provider.get("pricing_url"),
+            # Offizielle Preisseite des Anbieters; ohne sie die zuletzt genannte Quelle.
+            "url": provider.get("pricing_url") or latest_source,
             "max_power_kw": tariff.get("max_power_kw"),
             "pricing_model": tariff["pricing_model"],
             "footnote": tariff.get("note"),
