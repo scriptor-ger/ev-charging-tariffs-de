@@ -61,6 +61,41 @@
       ]
     },
     {
+      "id": "5a78c8a3-705d-4be4-b08b-5a55ce257204",
+      "provider_id": "233bc0ad-065a-5b30-9906-dff40420253c",
+      "provider": "Allego",
+      "tariff": "Direkt laden & bezahlen",
+      "bookable": true,
+      "ended_at": null,
+      "successor_id": null,
+      "url": "https://app.allego.eu/?language=de",
+      "max_power_kw": null,
+      "pricing_model": "simple_kwh_v1",
+      "footnote": null,
+      "promotion": null,
+      "prices": [
+        {
+          "valid_from": null,
+          "new_contracts_only": false,
+          "monthly": 0,
+          "price": 0.76,
+          "price_max": null,
+          "transaction_fee": null,
+          "minimum_price": false,
+          "price_low_power": 0.66,
+          "low_power_max_kw": 50,
+          "ac_available": true,
+          "price_ac": 0.48,
+          "price_ac_max": 0.6,
+          "ac_minimum_price": true,
+          "ac_footnote": "Preis je nach Ladesäule.",
+          "source_url": null,
+          "checked_at": null,
+          "checked_by": "ai"
+        }
+      ]
+    },
+    {
       "id": "e5cc65ae-8c51-5357-bfac-31a772e42710",
       "provider_id": "233bc0ad-065a-5b30-9906-dff40420253c",
       "provider": "Allego",
@@ -72,14 +107,7 @@
       "max_power_kw": null,
       "pricing_model": "simple_kwh_v1",
       "footnote": null,
-      "promotion": {
-        "name": "Allego-Cashback: an 250 teilnehmenden Ladestationen mit der App bezahlen und 20 Cent Cashback pro kWh für spätere Ladevorgänge bekommen",
-        "valid_from": "2000-01-01",
-        "valid_until": "2026-12-31",
-        "monthly": null,
-        "price": 0.19,
-        "price_ac": null
-      },
+      "promotion": null,
       "prices": [
         {
           "valid_from": null,
@@ -114,14 +142,7 @@
       "max_power_kw": null,
       "pricing_model": "simple_kwh_v1",
       "footnote": null,
-      "promotion": {
-        "name": "Allego-Cashback: an 250 teilnehmenden Ladestationen mit der App bezahlen und 20 Cent Cashback pro kWh für spätere Ladevorgänge bekommen",
-        "valid_from": "2000-01-01",
-        "valid_until": "2026-12-31",
-        "monthly": null,
-        "price": 0.39,
-        "price_ac": null
-      },
+      "promotion": null,
       "prices": [
         {
           "valid_from": null,
