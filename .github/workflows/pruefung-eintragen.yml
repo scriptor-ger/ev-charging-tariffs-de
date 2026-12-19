@@ -1,0 +1,53 @@
+name: Prüfung eintragen
+
+# Ein Issue „Geprüft: …“ trägt die Prüfung ein – aber nur, wenn es die Person meldet, der das
+# Repository gehört. Meldungen anderer bleiben normale Issues und werden von Hand geprüft.
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+  actions: write
+
+concurrency:
+  group: pruefung-eintragen
+  cancel-in-progress: false
+
+jobs:
+  eintragen:
+    if: >-
+      startsWith(github.event.issue.title, 'Geprüft:')
+      && github.event.issue.user.login == github.repository_owner
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      NUMBER: ${{ github.event.issue.number }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - id: apply
+        name: Prüfung eintragen
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+        run: python3 scripts/apply_check.py
+      - name: Speichern und veröffentlichen
+        env:
+          MESSAGE: ${{ steps.apply.outputs.message }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/tariffs.json dist/tariffs-v3.json
+          git commit -m "$MESSAGE (#$NUMBER)"
+          git push
+          # Pushes mit dem Workflow-Token starten keine Workflows; Veröffentlichen ausdrücklich anstoßen.
+          gh workflow run pruefen-und-veroeffentlichen.yml --ref main
+          gh issue close "$NUMBER" --comment "$MESSAGE Wird in wenigen Minuten veröffentlicht."
+      - name: Fehler melden
+        if: failure()
+        env:
+          MESSAGE: ${{ steps.apply.outputs.message }}
+        run: gh issue comment "$NUMBER" --body "Prüfung nicht eingetragen. ${MESSAGE:-Details im Workflow-Lauf.}"

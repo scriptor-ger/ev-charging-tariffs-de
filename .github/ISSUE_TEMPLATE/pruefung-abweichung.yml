@@ -1,0 +1,26 @@
+name: "Prüfung: Preise weichen ab"
+description: Bei der Prüfung stimmt ein Preis nicht mit der offiziellen Preisseite überein.
+title: "Abweichung: "
+labels: ["tarifaenderung"]
+body:
+  - type: input
+    id: tarif_id
+    attributes:
+      label: Tarif-ID
+      description: Wird von der Webseite ausgefüllt.
+    validations:
+      required: true
+  - type: textarea
+    id: abweichung
+    attributes:
+      label: Was weicht ab?
+      placeholder: z. B. DC 0,54 € statt 0,56 €, gilt seit 15.12.2026
+    validations:
+      required: true
+  - type: input
+    id: quelle
+    attributes:
+      label: Offizielle Quelle (Link)
+      placeholder: https://
+    validations:
+      required: true

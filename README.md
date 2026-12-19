@@ -34,8 +34,9 @@ die als Nächstes geprüft werden sollten.
 | `dist/tariffs-v3.json` | Daraus erzeugt und veröffentlicht. Nicht von Hand ändern. |
 | `dist/index.html` | Webseite der Liste. Liest `tariffs-v3.json` im Browser; kein eigener Datenstand. |
 | `scripts/build.py` | Prüft die Liste und erzeugt `dist/tariffs-v3.json`. |
-| `.github/ISSUE_TEMPLATE/` | Formular für Änderungsvorschläge. |
-| `.github/workflows/` | Prüft jede Änderung und veröffentlicht `dist/` nach jeder Änderung auf `main`. |
+| `scripts/apply_check.py` | Trägt eine gemeldete Prüfung ein (siehe „Prüfen“). |
+| `.github/ISSUE_TEMPLATE/` | Formulare für Änderungsvorschläge und Prüfungen. |
+| `.github/workflows/` | Prüft jede Änderung, veröffentlicht `dist/` nach jeder Änderung auf `main` und trägt Prüfungen ein. |
 
 ### Felder in `data/tariffs.json`
 
@@ -159,6 +160,24 @@ offiziellen Preisseite angeben, sonst kann die Änderung nicht übernommen werde
 
 Beiträge werden unter derselben Lizenz wie die Daten eingebracht (CC BY 4.0, siehe unten).
 
+### Prüfen
+
+Regelmäßiges Abgleichen mit den Preisseiten der Anbieter, direkt im Browser:
+
+1. Bei GitHub als Eigentümer des Repositorys anmelden.
+2. Die Webseite mit `?pruefen` öffnen: <https://ev-tariffs.moritzclauss.de/?pruefen>.
+   „Zu prüfen“ ist dann aufgeklappt, älteste Prüfung zuerst.
+3. Preise mit der offiziellen Seite vergleichen (Link „Quelle“).
+4. **Stimmt:** öffnet ein vorausgefülltes Issue. Quelle kontrollieren – es muss die offizielle
+   Preisseite sein, auf der die Preise stehen – und absenden. Der Workflow „Prüfung eintragen“
+   setzt beim heutigen Preisabschnitt `checked_by` auf `human`, `checked_at` auf heute und die
+   Quelle, veröffentlicht die Liste und schließt das Issue.
+5. **Weicht ab:** öffnet ein Issue „Abweichung“. Das wird von Hand übernommen.
+
+Automatisch eingetragen werden nur Issues des Repository-Eigentümers. Meldungen anderer
+bleiben normale Issues und werden von Hand geprüft. `?pruefen` blendet nur die Knöpfe ein und
+ist kein Schutz.
+
 ### Lokal prüfen
 
 ```bash
@@ -219,8 +238,9 @@ reviewed next are listed at the top.
 | `dist/tariffs-v3.json` | Generated from it and published. Do not edit by hand. |
 | `dist/index.html` | Web page of the list. Reads `tariffs-v3.json` in the browser; holds no data of its own. |
 | `scripts/build.py` | Validates the list and generates `dist/tariffs-v3.json`. |
-| `.github/ISSUE_TEMPLATE/` | Form for suggesting changes. |
-| `.github/workflows/` | Validates every change and publishes `dist/` after every change on `main`. |
+| `scripts/apply_check.py` | Records a reported review (see “Reviewing”). |
+| `.github/ISSUE_TEMPLATE/` | Forms for suggesting changes and reporting reviews. |
+| `.github/workflows/` | Validates every change and publishes `dist/` after every change on `main`, and records reviews. |
 
 ### Fields in `data/tariffs.json`
 
@@ -342,6 +362,24 @@ Use **Issues → New issue → “Tarifänderung melden”** (report a tariff ch
 a link to the provider's official pricing page, otherwise the change cannot be accepted.
 
 Contributions are made under the same license as the data (CC BY 4.0, see below).
+
+### Reviewing
+
+Regular comparison with the providers' pricing pages, right in the browser:
+
+1. Sign in to GitHub as the owner of the repository.
+2. Open the web page with `?pruefen`: <https://ev-tariffs.moritzclauss.de/?pruefen>.
+   “Zu prüfen” (to review) is then expanded, oldest review first.
+3. Compare the prices with the official page (link “Quelle”).
+4. **Stimmt** (correct): opens a prefilled issue. Check the source – it must be the official
+   pricing page showing the prices – and submit. The workflow “Prüfung eintragen” sets
+   `checked_by` to `human`, `checked_at` to today and the source on the current price period,
+   publishes the list and closes the issue.
+5. **Weicht ab** (differs): opens an issue “Abweichung”, which is handled by hand.
+
+Only issues opened by the repository owner are recorded automatically. Reports by others stay
+ordinary issues and are reviewed by hand. `?pruefen` only shows the buttons and is not a
+safeguard.
 
 ### Validating locally
 

@@ -57,6 +57,10 @@
   summary::-webkit-details-marker { display: none; }
   summary h2::after { content: " ›"; display: inline-block; margin-left: 4px; transition: transform .2s; }
   details[open] summary h2::after { transform: rotate(90deg); }
+  .check { display: flex; gap: 8px; margin-top: 10px; }
+  .check a { font-size: 14px; font-weight: 600; text-decoration: none; padding: 6px 14px; border-radius: 20px; }
+  .check .ok { background: var(--green-bg); color: var(--green); }
+  .check .off { background: var(--orange-bg); color: var(--orange); }
   .empty { padding: 12px 16px; color: var(--secondary); }
   footer { color: var(--secondary); font-size: 13px; margin: 32px 16px 0; line-height: 1.6; }
   @media (max-width: 520px) { .prices { grid-template-columns: repeat(2, minmax(0, 1fr)); } h1 { font-size: 28px; } }
@@ -88,6 +92,10 @@
 "use strict";
 // Prüfungen, die länger zurückliegen, gelten als fällig – wie in scripts/build.py.
 const STALE_AFTER_DAYS = 30;
+// Prüfmodus (Adresse mit ?pruefen): Knöpfe, die ein vorausgefülltes Issue öffnen. Eingetragen
+// wird eine Prüfung nur, wenn die Person sie meldet, der das Repository gehört (siehe Workflow).
+const REVIEW_MODE = new URLSearchParams(location.search).has("pruefen");
+const ISSUES = "https://github.com/scriptor-ger/ev-charging-tariffs-de/issues/new";
 const DAY = 24 * 60 * 60 * 1000;
 
 const euro = new Intl.NumberFormat("de-DE", { style: "currency", currency: "EUR", minimumFractionDigits: 2, maximumFractionDigits: 3 });
@@ -153,6 +161,20 @@ function priceGrid(period) {
   </div>`;
 }
 
+function issueLink(template, title, tariff, source) {
+  const params = new URLSearchParams({ template, title, tarif_id: tariff.id });
+  if (source) params.set("quelle", source);
+  return `${ISSUES}?${params}`;
+}
+
+function checkButtons(tariff, source) {
+  const label = `${tariff.provider} / ${tariff.tariff}`;
+  return `<div class="check">
+    <a class="ok" href="${escape(issueLink("pruefung-stimmt.yml", `Geprüft: ${label}`, tariff, source))}" target="_blank" rel="noopener">Stimmt</a>
+    <a class="off" href="${escape(issueLink("pruefung-abweichung.yml", `Abweichung: ${label}`, tariff, source))}" target="_blank" rel="noopener">Weicht ab</a>
+  </div>`;
+}
+
 function tariffRow(tariff, { withProvider = false } = {}) {
   const period = currentPeriod(tariff.prices);
   const name = tariff.tariff + (tariff.max_power_kw ? ` ≤ ${tariff.max_power_kw} kW` : "");
@@ -186,6 +208,7 @@ function tariffRow(tariff, { withProvider = false } = {}) {
     </div>
     ${priceGrid(period)}
     ${notes.map(n => `<div class="note">${n}</div>`).join("")}
+    ${REVIEW_MODE ? checkButtons(tariff, source) : ""}
   </div>`;
 }
 
@@ -228,7 +251,7 @@ fetch("tariffs-v3.json", { cache: "no-cache" })
       `<span class="tag human">${human} geprüft</span><span class="tag ai">${periods.length - human} per KI recherchiert</span>`;
     // Bei vielen offenen Prüfungen eingeklappt, damit die Liste nicht doppelt erscheint.
     const dueCount = data.data.filter(t => isDue(currentPeriod(t.prices))).length;
-    document.getElementById("review-box").open = dueCount <= 10;
+    document.getElementById("review-box").open = REVIEW_MODE || dueCount <= 10;
     const search = document.getElementById("search");
     search.addEventListener("input", () => render(data, search.value));
     render(data, "");

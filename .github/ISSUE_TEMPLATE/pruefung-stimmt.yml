@@ -1,0 +1,25 @@
+name: "Prüfung: Preise stimmen (nur Pflege der Liste)"
+description: Die Preise eines Tarifs stimmen mit der offiziellen Preisseite überein. Wird nur für die Person eingetragen, die die Liste pflegt.
+title: "Geprüft: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Bitte nur absenden, wenn du die heutigen Preise (Grundgebühr, DC, AC) selbst auf der
+        offiziellen Seite des Anbieters nachgesehen hast. Eingetragen wird die Prüfung nur, wenn
+        die Person sie meldet, der das Repository gehört; alle anderen Meldungen bleiben Vorschläge.
+  - type: input
+    id: tarif_id
+    attributes:
+      label: Tarif-ID
+      description: Wird von der Webseite ausgefüllt.
+    validations:
+      required: true
+  - type: input
+    id: quelle
+    attributes:
+      label: Offizielle Quelle (Link)
+      description: Preisseite oder Preisblatt des Anbieters, auf der die Preise stehen.
+      placeholder: https://
+    validations:
+      required: true
