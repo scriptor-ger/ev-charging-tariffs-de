@@ -276,7 +276,9 @@
         }
       ],
       "promotion": null,
-      "note": null
+      "note": null,
+      "ended_at": "2026-12-18",
+      "successor_id": "4a95b290-b18d-5a7c-80ae-6add55a85559"
     },
     {
       "id": "4a95b290-b18d-5a7c-80ae-6add55a85559",
@@ -292,6 +294,10 @@
           "price_per_kwh_max": null,
           "transaction_fee": null,
           "minimum_price": false,
+          "dc_low_power": {
+            "max_power_kw": 50,
+            "price_per_kwh": 0.69
+          },
           "ac": {
             "available": true,
             "price_per_kwh": 0.59,
@@ -334,7 +340,9 @@
         }
       ],
       "promotion": null,
-      "note": null
+      "note": null,
+      "ended_at": "2026-12-18",
+      "successor_id": "8bdede30-4a70-55cc-a5ed-9f3de4d5c13a"
     },
     {
       "id": "8bdede30-4a70-55cc-a5ed-9f3de4d5c13a",
@@ -350,6 +358,10 @@
           "price_per_kwh_max": null,
           "transaction_fee": null,
           "minimum_price": false,
+          "dc_low_power": {
+            "max_power_kw": 50,
+            "price_per_kwh": 0.46
+          },
           "ac": {
             "available": true,
             "price_per_kwh": 0.41,
@@ -392,7 +404,9 @@
         }
       ],
       "promotion": null,
-      "note": null
+      "note": null,
+      "ended_at": "2026-12-18",
+      "successor_id": "512eed16-9019-56fa-bf65-ef39ad3bcb40"
     },
     {
       "id": "512eed16-9019-56fa-bf65-ef39ad3bcb40",
@@ -408,6 +422,10 @@
           "price_per_kwh_max": null,
           "transaction_fee": null,
           "minimum_price": false,
+          "dc_low_power": {
+            "max_power_kw": 50,
+            "price_per_kwh": 0.52
+          },
           "ac": {
             "available": true,
             "price_per_kwh": 0.47,
@@ -786,7 +804,9 @@
         }
       ],
       "promotion": null,
-      "note": null
+      "note": null,
+      "ended_at": "2026-12-18",
+      "successor_id": "bd0b3ec1-08bc-587f-8012-5cc01749a68e"
     },
     {
       "id": "bd0b3ec1-08bc-587f-8012-5cc01749a68e",
@@ -802,6 +822,10 @@
           "price_per_kwh_max": null,
           "transaction_fee": null,
           "minimum_price": false,
+          "dc_low_power": {
+            "max_power_kw": 50,
+            "price_per_kwh": 0.52
+          },
           "ac": {
             "available": true,
             "price_per_kwh": 0.49,
@@ -1152,12 +1176,14 @@
         }
       ],
       "promotion": null,
-      "note": null
+      "note": null,
+      "ended_at": "2026-12-18",
+      "successor_id": "104156b7-5621-5103-a78b-e46026054233"
     },
     {
       "id": "104156b7-5621-5103-a78b-e46026054233",
       "provider": "mer",
-      "name": "Connect Me – HPC",
+      "name": "Connect Me",
       "max_power_kw": null,
       "pricing_model": "simple_kwh_v1",
       "prices": [
@@ -1168,6 +1194,10 @@
           "price_per_kwh_max": null,
           "transaction_fee": null,
           "minimum_price": false,
+          "dc_low_power": {
+            "max_power_kw": 75,
+            "price_per_kwh": 0.57
+          },
           "ac": {
             "available": true,
             "price_per_kwh": 0.49,

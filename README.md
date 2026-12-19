@@ -58,7 +58,7 @@ die als Nächstes geprüft werden sollten.
 | `provider` | `slug` des Anbieters. |
 | `name` | Tarifname ohne Leistungsgrenze. |
 | `bookable` | Optional. `false`, wenn der Tarif nicht mehr buchbar ist, für Bestandskunden aber weiter gilt. Fehlt das Feld, ist der Tarif buchbar. |
-| `max_power_kw` | Gilt nur bis zu dieser Ladeleistung (z. B. `50`), sonst `null`. |
+| `max_power_kw` | Der Tarif begrenzt die Ladeleistung auf diesen Wert (z. B. `50`), sonst `null`. Kostet nur die langsamere Säule weniger, gehört das in `dc_low_power`. |
 | `pricing_model` | Derzeit immer `simple_kwh_v1` (Grundgebühr + Preis pro kWh). |
 | `prices` | Preisabschnitte, aufsteigend nach `valid_from` (siehe unten). Mindestens einer. |
 | `promotion` | Zeitlich begrenzte Aktion mit `name`, `valid_from` (oder `null`), `valid_until` und den Aktionspreisen `monthly_fee` / `price_per_kwh` / `price_per_kwh_ac` (fehlt oder `null` = unverändert). Sonst `null`. |
@@ -81,6 +81,7 @@ Preisverlauf, und Apps wissen, welcher Preis in welchem Monat galt.
 | `price_per_kwh_max` | Höchster Preis bei einer Preisspanne (z. B. dynamische Preise), sonst `null`. Dann ist `minimum_price` `true`. |
 | `transaction_fee` | Gebühr pro Ladevorgang in €, sonst `null`. |
 | `minimum_price` | `true`, wenn der Preis ein „ab“-Preis ist und an der Säule höher sein kann. |
+| `dc_low_power` | Optional. Günstigerer DC-Preis an langsameren Säulen: Objekt mit `max_power_kw` (Säulenleistung bis einschließlich) und `price_per_kwh`. `price_per_kwh` oben gilt dann an schnelleren Säulen. Sonst `null` oder weglassen. |
 | `ac` | AC-Laden (Normalladen), `null` wenn dazu nichts bekannt ist. Objekt mit `available` (`false` = kein AC-Laden möglich), `price_per_kwh` (AC-Preis pro kWh in €, `null` wenn der Preis von der Ladesäule abhängt), `price_per_kwh_max` (höchster AC-Preis bei einer Spanne, sonst `null`), `minimum_price` („ab“-Preis wie oben) und `note` (Hinweis oder `null`). Ohne festen AC-Preis ist `note` Pflicht. |
 | `source_url` | Offizielle Quelle, die die Preise dieses Abschnitts belegt. |
 | `checked_at` | Datum der letzten Prüfung anhand von `source_url` (JJJJ-MM-TT). |
@@ -100,7 +101,7 @@ gesetzt und bestimmt die Revision der veröffentlichten Datei.
 
 `prices[]` enthält alle Preisabschnitte, aufsteigend nach `valid_from`, je mit `valid_from`
 (`null` = seit unbekannt), `new_contracts_only`, `monthly`, `price`, `price_max`,
-`transaction_fee`, `minimum_price` sowie für AC `ac_available`, `price_ac`, `price_ac_max`,
+`transaction_fee`, `minimum_price`, `price_low_power` und `low_power_max_kw` (günstigerer DC-Preis an Säulen bis zu dieser Leistung, sonst `null`) sowie für AC `ac_available`, `price_ac`, `price_ac_max`,
 `ac_minimum_price` und `ac_footnote`, außerdem `source_url`, `checked_at` und `checked_by`
 (siehe oben). Es gilt der letzte Abschnitt, dessen `valid_from`
 erreicht ist. Die Datei enthält keinen „aktuellen“ Preis; Leser bestimmen ihn selbst, damit
@@ -262,7 +263,7 @@ reviewed next are listed at the top.
 | `provider` | The provider's `slug`. |
 | `name` | Tariff name without the power limit. |
 | `bookable` | Optional. `false` if the tariff can no longer be booked but still applies to existing customers. If missing, the tariff is bookable. |
-| `max_power_kw` | Applies only up to this charging power (e.g. `50`), otherwise `null`. |
+| `max_power_kw` | The tariff limits charging power to this value (e.g. `50`), otherwise `null`. If only slower chargers cost less, use `dc_low_power`. |
 | `pricing_model` | Currently always `simple_kwh_v1` (monthly fee + price per kWh). |
 | `prices` | Price periods in ascending order of `valid_from` (see below). At least one. |
 | `promotion` | Limited-time offer with `name`, `valid_from` (or `null`), `valid_until` and the promotional prices `monthly_fee` / `price_per_kwh` / `price_per_kwh_ac` (missing or `null` = unchanged). Otherwise `null`. |
@@ -285,6 +286,7 @@ which price applied in which month.
 | `price_per_kwh_max` | Highest price of a price range (e.g. dynamic pricing), otherwise `null`. `minimum_price` is then `true`. |
 | `transaction_fee` | Fee per charging session in €, otherwise `null`. |
 | `minimum_price` | `true` if the price is a “from” price and can be higher at the charger. |
+| `dc_low_power` | Optional. Cheaper DC price at slower chargers: object with `max_power_kw` (charger power up to and including) and `price_per_kwh`. The `price_per_kwh` above then applies at faster chargers. Otherwise `null` or omitted. |
 | `ac` | AC (normal) charging, `null` if unknown. Object with `available` (`false` = no AC charging), `price_per_kwh` (AC price per kWh in €, `null` if the price depends on the charger), `price_per_kwh_max` (highest AC price of a range, otherwise `null`), `minimum_price` (“from” price as above) and `note` (note or `null`). Without a fixed AC price, `note` is required. |
 | `source_url` | Official source that confirms the prices of this period. |
 | `checked_at` | Date of the last check against `source_url` (YYYY-MM-DD). |
@@ -304,7 +306,7 @@ determines the revision of the published file.
 
 `prices[]` holds all price periods in ascending order of `valid_from`, each with `valid_from`
 (`null` = since an unknown date), `new_contracts_only`, `monthly`, `price`, `price_max`,
-`transaction_fee`, `minimum_price` and, for AC, `ac_available`, `price_ac`, `price_ac_max`,
+`transaction_fee`, `minimum_price`, `price_low_power` and `low_power_max_kw` (cheaper DC price at chargers up to that power, otherwise `null`) and, for AC, `ac_available`, `price_ac`, `price_ac_max`,
 `ac_minimum_price` and `ac_footnote`, plus `source_url`, `checked_at` and `checked_by` (see
 above). The last period whose `valid_from` has been reached
 applies. The file holds no “current” price; readers determine it themselves, so announced

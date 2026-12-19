@@ -129,6 +129,9 @@ function acText(period) {
 }
 function feeText(monthly) { return monthly > 0 ? `${euro.format(monthly)}/Monat` : "keine"; }
 
+/** Beendete Tarife bleiben in der Datei (Preisverlauf), erscheinen hier aber nicht. */
+function hasEnded(tariff) { return Boolean(tariff.ended_at) && day(tariff.ended_at) < today(); }
+
 function isDue(period) {
   if (period.checked_by !== "human" || !period.checked_at) return true;
   return (today() - day(period.checked_at)) / DAY > STALE_AFTER_DAYS;
@@ -152,9 +155,20 @@ function statusText(period) {
   return `Preise per KI recherchiert, noch nicht von einem Menschen geprüft.${stand}`;
 }
 
+function kw(value) { return `${value.toLocaleString("de-DE")} kW`; }
+
+/** Günstigerer DC-Preis an langsameren Säulen, sonst null. */
+function lowPower(period) {
+  return period.price_low_power != null && period.low_power_max_kw != null
+    ? { price: period.price_low_power, maxKW: period.low_power_max_kw } : null;
+}
+
 function priceGrid(period) {
+  const low = lowPower(period);
+  const dcLabel = low ? `DC über ${kw(low.maxKW)}` : "DC";
   return `<div class="prices">
-    <div>DC<b>${escape(kwh(period.price, period.price_max, period.minimum_price))}</b></div>
+    <div>${escape(dcLabel)}<b>${escape(kwh(period.price, period.price_max, period.minimum_price))}</b></div>
+    ${low ? `<div>DC bis ${escape(kw(low.maxKW))}<b>${escape(euro.format(low.price))}</b></div>` : ""}
     <div>AC<b>${escape(acText(period))}</b></div>
     <div>Grundgebühr<b>${escape(feeText(period.monthly))}</b></div>
     <div>Pro Ladevorgang<b>${period.transaction_fee ? escape(euro.format(period.transaction_fee)) : "–"}</b></div>
@@ -179,8 +193,7 @@ function tariffRow(tariff, { withProvider = false } = {}) {
   const period = currentPeriod(tariff.prices);
   const name = tariff.tariff + (tariff.max_power_kw ? ` ≤ ${tariff.max_power_kw} kW` : "");
   const extra = [];
-  if (tariff.ended_at && day(tariff.ended_at) < today()) extra.push('<span class="tag warn">Beendet</span>');
-  else if (!tariff.bookable) extra.push('<span class="tag ai">Nicht buchbar</span>');
+  if (!tariff.bookable) extra.push('<span class="tag ai">Nicht buchbar</span>');
 
   const notes = [];
   const promo = tariff.promotion;
@@ -193,7 +206,9 @@ function tariffRow(tariff, { withProvider = false } = {}) {
   }
   for (const upcoming of tariff.prices.filter(p => p.valid_from && day(p.valid_from) > today())) {
     const who = upcoming.new_contracts_only ? " (nur neue Verträge)" : "";
-    notes.push(`<strong>Ab ${formatDate(upcoming.valid_from)}</strong>${who}: DC ${escape(kwh(upcoming.price, upcoming.price_max, upcoming.minimum_price))}, AC ${escape(acText(upcoming))}, Grundgebühr ${escape(feeText(upcoming.monthly))}`);
+    const low = lowPower(upcoming);
+    const lowText = low ? ` (bis ${kw(low.maxKW)}: ${euro.format(low.price)})` : "";
+    notes.push(`<strong>Ab ${formatDate(upcoming.valid_from)}</strong>${who}: DC ${escape(kwh(upcoming.price, upcoming.price_max, upcoming.minimum_price) + lowText)}, AC ${escape(acText(upcoming))}, Grundgebühr ${escape(feeText(upcoming.monthly))}`);
   }
   if (tariff.footnote) notes.push(escape(tariff.footnote.text));
   if (period.ac_footnote) notes.push("AC: " + escape(period.ac_footnote));
@@ -215,10 +230,9 @@ function tariffRow(tariff, { withProvider = false } = {}) {
 function render(data, query) {
   const q = query.trim().toLocaleLowerCase("de");
   const matches = t => !q || `${t.provider} ${t.tariff}`.toLocaleLowerCase("de").includes(q);
-  const tariffs = data.data.filter(matches);
+  const tariffs = data.data.filter(t => !hasEnded(t) && matches(t));
 
   const due = tariffs
-    .filter(t => !(t.ended_at && day(t.ended_at) < today()))
     .map(t => ({ tariff: t, period: currentPeriod(t.prices) }))
     .filter(e => isDue(e.period))
     .sort((a, b) => (a.period.checked_at || "").localeCompare(b.period.checked_at || "")
@@ -243,14 +257,15 @@ fetch("tariffs-v3.json", { cache: "no-cache" })
   .then(response => { if (!response.ok) throw new Error(response.status); return response.json(); })
   .then(data => {
     const generated = new Date(data.generated_at);
+    const running = data.data.filter(t => !hasEnded(t));
     document.getElementById("stand").textContent =
-      `Stand der Liste: ${dateFormat.format(generated)} · ${data.data.length} Tarife`;
-    const periods = data.data.map(t => currentPeriod(t.prices));
+      `Stand der Liste: ${dateFormat.format(generated)} · ${running.length} Tarife`;
+    const periods = running.map(t => currentPeriod(t.prices));
     const human = periods.filter(p => p.checked_by === "human").length;
     document.getElementById("stats").innerHTML =
       `<span class="tag human">${human} geprüft</span><span class="tag ai">${periods.length - human} per KI recherchiert</span>`;
     // Bei vielen offenen Prüfungen eingeklappt, damit die Liste nicht doppelt erscheint.
-    const dueCount = data.data.filter(t => isDue(currentPeriod(t.prices))).length;
+    const dueCount = running.filter(t => isDue(currentPeriod(t.prices))).length;
     document.getElementById("review-box").open = REVIEW_MODE || dueCount <= 10;
     const search = document.getElementById("search");
     search.addEventListener("input", () => render(data, search.value));

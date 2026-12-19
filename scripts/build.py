@@ -88,6 +88,19 @@ def check_prices(period, where, errors):
     if not isinstance(period.get("minimum_price"), bool):
         errors.append(f"{where}.minimum_price: true oder false erwartet")
 
+    # Günstigerer DC-Preis an langsameren Säulen, z. B. bis 50 kW. price_per_kwh gilt darüber.
+    low_power = period.get("dc_low_power")
+    if low_power is not None:
+        if not isinstance(low_power, dict):
+            errors.append(f"{where}.dc_low_power: Objekt mit max_power_kw und price_per_kwh oder null erwartet")
+        else:
+            max_power = low_power.get("max_power_kw")
+            if isinstance(max_power, bool) or not isinstance(max_power, (int, float)) or max_power <= 0:
+                errors.append(f"{where}.dc_low_power.max_power_kw: positive Zahl erwartet")
+            check_money(low_power.get("price_per_kwh"), f"{where}.dc_low_power.price_per_kwh", errors, maximum=10)
+            if period.get("price_per_kwh_max") is not None:
+                errors.append(f"{where}.dc_low_power: nicht zusammen mit einer Preisspanne")
+
     ac = period.get("ac")
     if ac is not None:
         if not isinstance(ac, dict) or not isinstance(ac.get("available"), bool):
@@ -208,6 +221,9 @@ def validate(data, today):
                 check_prices(period, period_where, errors)
             if starts_valid and all(isinstance(p, dict) for p in prices):
                 current = current_period(prices, today)
+            # Beendete Tarife müssen nicht mehr geprüft werden.
+            has_ended = ended_at is not None and ended_at < today
+            if current is not None and not has_ended:
                 checked_at = parse_date(current.get("checked_at"), f"{where}.checked_at", errors)
                 if checked_at is None:
                     warnings.append(f"{where}: noch nicht anhand einer offiziellen Quelle geprüft")
@@ -274,6 +290,9 @@ def export_period(period):
         "price_max": period.get("price_per_kwh_max"),
         "transaction_fee": period.get("transaction_fee"),
         "minimum_price": period["minimum_price"],
+        # Günstigerer DC-Preis an Säulen bis low_power_max_kw; price gilt an schnelleren.
+        "price_low_power": (period.get("dc_low_power") or {}).get("price_per_kwh"),
+        "low_power_max_kw": (period.get("dc_low_power") or {}).get("max_power_kw"),
         # AC-Laden: ac_available ist null, wenn dazu nichts bekannt ist. Ist AC möglich,
         # aber price_ac null, hängt der Preis von der Ladesäule ab (siehe ac_footnote).
         "ac_available": ac["available"] if ac else None,
