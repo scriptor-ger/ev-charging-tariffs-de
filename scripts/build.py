@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Prüft data/tariffs.json und erzeugt die veröffentlichte Datei dist/tariffs-v2.json.
+"""Prüft data/tariffs.json und erzeugt die veröffentlichte Datei dist/tariffs-v3.json.
 
 Aufruf:
     python3 scripts/build.py          # prüfen und dist/ neu schreiben
@@ -17,9 +17,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SOURCE = ROOT / "data" / "tariffs.json"
-OUTPUT = ROOT / "dist" / "tariffs-v2.json"
+OUTPUT = ROOT / "dist" / "tariffs-v3.json"
 
-SCHEMA_VERSION = 2  # Version des veröffentlichten Formats, siehe README
+SCHEMA_VERSION = 3  # Version des veröffentlichten Formats, siehe README
 STALE_AFTER_DAYS = 30
 # Das veröffentlichte Format verlangt bei Aktionen ein Startdatum. Unbekannt = „seit jeher gültig“.
 UNKNOWN_PROMOTION_START = "2000-01-01"
@@ -64,6 +64,47 @@ def check_range(prices, where, errors):
         errors.append(f"{where}.price_per_kwh_max: muss größer als price_per_kwh sein")
     if not prices.get("minimum_price"):
         errors.append(f"{where}: bei einer Preisspanne minimum_price auf true setzen")
+
+
+def current_period(prices, today):
+    """Der Preisabschnitt, der heute gilt: der letzte, der begonnen hat. Beginnen alle erst
+    künftig, der erste."""
+    current = prices[0]
+    for period in prices:
+        start = period.get("valid_from")
+        if start is None or dt.date.fromisoformat(start) <= today:
+            current = period
+    return current
+
+
+def check_prices(period, where, errors):
+    """Ein Preisabschnitt: Grundgebühr, Preis pro kWh (DC), Gebühr pro Ladevorgang und AC."""
+    check_money(period.get("monthly_fee"), f"{where}.monthly_fee", errors, maximum=1000)
+    check_money(period.get("price_per_kwh"), f"{where}.price_per_kwh", errors, maximum=10)
+    check_range(period, where, errors)
+    check_money(period.get("transaction_fee"), f"{where}.transaction_fee", errors, maximum=100, allow_none=True)
+    if not isinstance(period.get("minimum_price"), bool):
+        errors.append(f"{where}.minimum_price: true oder false erwartet")
+
+    ac = period.get("ac")
+    if ac is not None:
+        if not isinstance(ac, dict) or not isinstance(ac.get("available"), bool):
+            errors.append(f"{where}.ac: Objekt mit available (true/false) oder null erwartet")
+        else:
+            check_money(ac.get("price_per_kwh"), f"{where}.ac.price_per_kwh", errors, maximum=10, allow_none=True)
+            check_range(ac, f"{where}.ac", errors)
+            if not isinstance(ac.get("minimum_price"), bool):
+                errors.append(f"{where}.ac.minimum_price: true oder false erwartet")
+            if ac.get("note") is not None and not (isinstance(ac["note"], str) and ac["note"]):
+                errors.append(f"{where}.ac.note: Text oder null erwartet")
+            if not ac["available"] and (ac.get("price_per_kwh") is not None or ac.get("minimum_price")):
+                errors.append(f"{where}.ac: ohne AC (available false) weder Preis noch minimum_price")
+            if ac["available"] and ac.get("price_per_kwh") is None and not ac.get("note"):
+                errors.append(f"{where}.ac: ohne festen AC-Preis einen Hinweis (note) angeben")
+
+    check_url(period.get("source_url"), f"{where}.source_url", errors)
+    if period.get("checked_at") is not None and not period.get("source_url"):
+        errors.append(f"{where}: checked_at ohne source_url – jede Prüfung braucht eine Quelle")
 
 
 def validate(data, today):
@@ -111,37 +152,60 @@ def validate(data, today):
         if "bookable" in tariff and not isinstance(tariff["bookable"], bool):
             errors.append(f"{where}.bookable: true oder false erwartet")
         key = (tariff.get("provider"), tariff.get("name"), tariff.get("max_power_kw"))
-        if key in names:
+        # Ein beendeter Tarif darf denselben Namen tragen wie sein Nachfolger.
+        if tariff.get("ended_at") is not None:
+            key = None
+        if key is not None and key in names:
             errors.append(f"{where}: Tarif mit gleichem Namen und gleicher Leistungsgrenze doppelt")
         names.add(key)
 
         if tariff.get("pricing_model") != "simple_kwh_v1":
             warnings.append(f"{where}: pricing_model {tariff.get('pricing_model')!r} ist kein einfaches Modell aus Grundgebühr und kWh-Preis")
-        check_money(tariff.get("monthly_fee"), f"{where}.monthly_fee", errors, maximum=1000)
-        check_money(tariff.get("price_per_kwh"), f"{where}.price_per_kwh", errors, maximum=10)
-        check_range(tariff, where, errors)
-        check_money(tariff.get("transaction_fee"), f"{where}.transaction_fee", errors, maximum=100, allow_none=True)
         max_power = tariff.get("max_power_kw")
         if max_power is not None and (isinstance(max_power, bool) or not isinstance(max_power, (int, float)) or max_power <= 0):
             errors.append(f"{where}.max_power_kw: positive Zahl oder null erwartet")
-        if not isinstance(tariff.get("minimum_price"), bool):
-            errors.append(f"{where}.minimum_price: true oder false erwartet")
 
-        ac = tariff.get("ac")
-        if ac is not None:
-            if not isinstance(ac, dict) or not isinstance(ac.get("available"), bool):
-                errors.append(f"{where}.ac: Objekt mit available (true/false) oder null erwartet")
-            else:
-                check_money(ac.get("price_per_kwh"), f"{where}.ac.price_per_kwh", errors, maximum=10, allow_none=True)
-                check_range(ac, f"{where}.ac", errors)
-                if not isinstance(ac.get("minimum_price"), bool):
-                    errors.append(f"{where}.ac.minimum_price: true oder false erwartet")
-                if ac.get("note") is not None and not (isinstance(ac["note"], str) and ac["note"]):
-                    errors.append(f"{where}.ac.note: Text oder null erwartet")
-                if not ac["available"] and (ac.get("price_per_kwh") is not None or ac.get("minimum_price")):
-                    errors.append(f"{where}.ac: ohne AC (available false) weder Preis noch minimum_price")
-                if ac["available"] and ac.get("price_per_kwh") is None and not ac.get("note"):
-                    errors.append(f"{where}.ac: ohne festen AC-Preis einen Hinweis (note) angeben")
+        ended_at = parse_date(tariff.get("ended_at"), f"{where}.ended_at", errors)
+
+        # Preisabschnitte: aufsteigend nach valid_from, nur der erste darf ohne Datum sein
+        # („seit unbekannt“). Abschnitte werden nie gelöscht.
+        prices = tariff.get("prices")
+        current = None
+        if not isinstance(prices, list) or not prices:
+            errors.append(f"{where}.prices: Liste mit mindestens einem Preisabschnitt erwartet")
+        else:
+            previous_start = None
+            starts_valid = True
+            for position, period in enumerate(prices):
+                period_where = f"{where}.prices[{position}]"
+                if not isinstance(period, dict):
+                    errors.append(f"{period_where}: Objekt erwartet")
+                    starts_valid = False
+                    continue
+                start = parse_date(period.get("valid_from"), f"{period_where}.valid_from", errors)
+                if start is None and period.get("valid_from") is not None:
+                    starts_valid = False
+                if start is None and position > 0:
+                    errors.append(f"{period_where}.valid_from: nur der erste Abschnitt darf ohne Datum sein")
+                    starts_valid = False
+                if start is not None and previous_start is not None and start <= previous_start:
+                    errors.append(f"{period_where}.valid_from: muss nach dem vorigen Abschnitt liegen")
+                if start is not None and ended_at is not None and start > ended_at:
+                    errors.append(f"{period_where}.valid_from: liegt nach ended_at")
+                previous_start = start or previous_start
+                if "new_contracts_only" in period:
+                    if not isinstance(period["new_contracts_only"], bool):
+                        errors.append(f"{period_where}.new_contracts_only: true oder false erwartet")
+                    elif period["new_contracts_only"] and position == 0:
+                        errors.append(f"{period_where}.new_contracts_only: nicht beim ersten Abschnitt")
+                check_prices(period, period_where, errors)
+            if starts_valid and all(isinstance(p, dict) for p in prices):
+                current = current_period(prices, today)
+                checked_at = parse_date(current.get("checked_at"), f"{where}.checked_at", errors)
+                if checked_at is None:
+                    warnings.append(f"{where}: noch nicht anhand einer offiziellen Quelle geprüft")
+                elif (today - checked_at).days > STALE_AFTER_DAYS:
+                    warnings.append(f"{where}: zuletzt am {checked_at.isoformat()} geprüft")
 
         note = tariff.get("note")
         if note is not None and (not note.get("text") or note.get("target") not in ("tariff_name", "price", "monthly")):
@@ -161,7 +225,9 @@ def validate(data, today):
                 errors.append(f"{where}.promotion: valid_from liegt nach valid_until")
             if all(promotion.get(k) is None for k in ("monthly_fee", "price_per_kwh", "price_per_kwh_ac")):
                 errors.append(f"{where}.promotion: monthly_fee, price_per_kwh oder price_per_kwh_ac angeben")
-            if promotion.get("price_per_kwh") is not None and tariff.get("price_per_kwh_max") is not None:
+            current_prices = current or {}
+            ac = current_prices.get("ac")
+            if promotion.get("price_per_kwh") is not None and current_prices.get("price_per_kwh_max") is not None:
                 errors.append(f"{where}.promotion.price_per_kwh: nicht zusammen mit einer Preisspanne")
             if promotion.get("price_per_kwh_ac") is not None and (ac or {}).get("price_per_kwh_max") is not None:
                 errors.append(f"{where}.promotion.price_per_kwh_ac: nicht zusammen mit einer AC-Preisspanne")
@@ -171,29 +237,57 @@ def validate(data, today):
             check_money(promotion.get("price_per_kwh"), f"{where}.promotion.price_per_kwh", errors, maximum=10, allow_none=True)
             check_money(promotion.get("price_per_kwh_ac"), f"{where}.promotion.price_per_kwh_ac", errors, maximum=10, allow_none=True)
 
-        check_url(tariff.get("source_url"), f"{where}.source_url", errors)
-        checked_at = parse_date(tariff.get("checked_at"), f"{where}.checked_at", errors)
-        if checked_at is None:
-            warnings.append(f"{where}: noch nicht anhand einer offiziellen Quelle geprüft")
-        elif (today - checked_at).days > STALE_AFTER_DAYS:
-            warnings.append(f"{where}: zuletzt am {checked_at.isoformat()} geprüft")
-        if checked_at is not None and not tariff.get("source_url"):
-            errors.append(f"{where}: checked_at ohne source_url – jede Prüfung braucht eine Quelle")
+    # Nachfolger müssen existieren; erst hier, wenn alle IDs bekannt sind.
+    for index, tariff in enumerate(data.get("tariffs", [])):
+        successor = tariff.get("successor_id")
+        if successor is None:
+            continue
+        where = f"tariffs[{index}] ({tariff.get('provider', '?')} / {tariff.get('name', '?')})"
+        try:
+            successor = str(uuid.UUID(str(successor)))
+        except ValueError:
+            errors.append(f"{where}.successor_id: keine UUID")
+            continue
+        if successor not in ids or successor == tariff.get("id"):
+            errors.append(f"{where}.successor_id: kein anderer Tarif der Liste")
 
     return errors, warnings
 
 
+def export_period(period):
+    ac = period.get("ac")
+    return {
+        "valid_from": period.get("valid_from"),
+        # true: gilt nur für Verträge, die ab valid_from abgeschlossen werden.
+        "new_contracts_only": period.get("new_contracts_only", False),
+        "monthly": period["monthly_fee"],
+        "price": period["price_per_kwh"],
+        "price_max": period.get("price_per_kwh_max"),
+        "transaction_fee": period.get("transaction_fee"),
+        "minimum_price": period["minimum_price"],
+        # AC-Laden: ac_available ist null, wenn dazu nichts bekannt ist. Ist AC möglich,
+        # aber price_ac null, hängt der Preis von der Ladesäule ab (siehe ac_footnote).
+        "ac_available": ac["available"] if ac else None,
+        "price_ac": ac.get("price_per_kwh") if ac else None,
+        "price_ac_max": ac.get("price_per_kwh_max") if ac else None,
+        "ac_minimum_price": bool(ac and ac.get("minimum_price")),
+        "ac_footnote": ac.get("note") if ac else None,
+    }
+
+
 def export(data):
-    """Wandelt die Quelldaten in das veröffentlichte Format um (schema_version 2)."""
+    """Wandelt die Quelldaten in das veröffentlichte Format um (schema_version 3).
+
+    Jeder Tarif trägt alle Preisabschnitte; welcher gilt, entscheiden die Leser anhand von
+    valid_from. So hängt die Datei nicht vom Tag ab, an dem sie erzeugt wurde.
+    """
     providers = {p["slug"]: p for p in data["providers"]}
     updated_at = dt.date.fromisoformat(data["updated_at"])
     tariffs = []
     for tariff in data["tariffs"]:
         provider = providers[tariff["provider"]]
         promotion = tariff.get("promotion")
-        monthly = tariff["monthly_fee"]
-        price = tariff["price_per_kwh"]
-        ac = tariff.get("ac")
+        latest_source = next((p.get("source_url") for p in reversed(tariff["prices"]) if p.get("source_url")), None)
         entry = {
             "id": tariff["id"],
             "provider_id": provider["id"],
@@ -201,40 +295,25 @@ def export(data):
             "tariff": tariff["name"],
             # false: nicht mehr buchbar, gilt aber weiter für Bestandskunden.
             "bookable": tariff.get("bookable", True),
-            "url": tariff.get("source_url") or provider.get("pricing_url"),
+            # Letzter Monat des Tarifs; danach gilt er für niemanden mehr.
+            "ended_at": tariff.get("ended_at"),
+            "successor_id": tariff.get("successor_id"),
+            "url": latest_source or provider.get("pricing_url"),
             "max_power_kw": tariff.get("max_power_kw"),
             "pricing_model": tariff["pricing_model"],
-            # Während einer Aktion stehen in monthly/price die Aktionspreise, in normal_* die
-            # regulären Preise. Anhand der Aktionsdaten lässt sich entscheiden, was gilt.
-            "monthly": monthly,
-            "normal_monthly": None,
-            "price": price,
-            "price_max": tariff.get("price_per_kwh_max"),
-            "normal_price": None,
-            "transaction_fee": tariff.get("transaction_fee"),
-            "minimum_price": tariff["minimum_price"],
-            "promotion": None,
             "footnote": tariff.get("note"),
-            # AC-Laden: ac_available ist null, wenn dazu nichts bekannt ist. Ist AC möglich,
-            # aber price_ac null, hängt der Preis von der Ladesäule ab (siehe ac_footnote).
-            "ac_available": ac["available"] if ac else None,
-            "price_ac": ac.get("price_per_kwh") if ac else None,
-            "price_ac_max": ac.get("price_per_kwh_max") if ac else None,
-            "normal_price_ac": None,
-            "ac_minimum_price": bool(ac and ac.get("minimum_price")),
-            "ac_footnote": ac.get("note") if ac else None,
+            "promotion": None,
+            "prices": [export_period(period) for period in tariff["prices"]],
         }
         if promotion:
-            if promotion.get("monthly_fee") is not None:
-                entry["monthly"], entry["normal_monthly"] = promotion["monthly_fee"], monthly
-            if promotion.get("price_per_kwh") is not None:
-                entry["price"], entry["normal_price"] = promotion["price_per_kwh"], price
-            if promotion.get("price_per_kwh_ac") is not None:
-                entry["price_ac"], entry["normal_price_ac"] = promotion["price_per_kwh_ac"], ac["price_per_kwh"]
+            # Aktionspreise; null = unverändert gegenüber dem geltenden Preisabschnitt.
             entry["promotion"] = {
                 "name": promotion["name"],
                 "valid_from": promotion.get("valid_from") or UNKNOWN_PROMOTION_START,
                 "valid_until": promotion["valid_until"],
+                "monthly": promotion.get("monthly_fee"),
+                "price": promotion.get("price_per_kwh"),
+                "price_ac": promotion.get("price_per_kwh_ac"),
             }
         tariffs.append(entry)
 
@@ -264,7 +343,7 @@ def main():
     if check_only:
         current = OUTPUT.read_text(encoding="utf-8") if OUTPUT.exists() else ""
         if current != output:
-            print("FEHLER: dist/tariffs-v2.json ist nicht aktuell. Bitte scripts/build.py ausführen.")
+            print("FEHLER: dist/tariffs-v3.json ist nicht aktuell. Bitte scripts/build.py ausführen.")
             return 1
         print(f"OK: {len(data['tariffs'])} Tarife, {len(warnings)} Hinweise.")
         return 0

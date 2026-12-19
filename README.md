@@ -16,7 +16,7 @@ Alle Angaben ohne Gewähr. Maßgeblich sind immer die Preise des jeweiligen Anbi
 Die aktuelle Liste wird nach jeder Änderung automatisch veröffentlicht:
 
 ```
-https://ev-tariffs.moritzclauss.de/tariffs-v2.json
+https://ev-tariffs.moritzclauss.de/tariffs-v3.json
 ```
 
 Die Datei unterstützt `ETag` bzw. `If-None-Match`. Bitte nicht öfter als einmal pro Stunde
@@ -27,7 +27,7 @@ abrufen, die Liste ändert sich selten.
 | Pfad | Inhalt |
 |---|---|
 | `data/tariffs.json` | **Die Liste.** Nur diese Datei wird von Hand bzw. per Pull Request geändert. |
-| `dist/tariffs-v2.json` | Daraus erzeugt und veröffentlicht. Nicht von Hand ändern. |
+| `dist/tariffs-v3.json` | Daraus erzeugt und veröffentlicht. Nicht von Hand ändern. |
 | `scripts/build.py` | Prüft die Liste und erzeugt `dist/`. |
 | `.github/ISSUE_TEMPLATE/` | Formular für Änderungsvorschläge. |
 | `.github/workflows/` | Prüft jede Änderung und veröffentlicht `dist/` nach jeder Änderung auf `main`. |
@@ -54,38 +54,57 @@ abrufen, die Liste ändert sich selten.
 | `bookable` | Optional. `false`, wenn der Tarif nicht mehr buchbar ist, für Bestandskunden aber weiter gilt. Fehlt das Feld, ist der Tarif buchbar. |
 | `max_power_kw` | Gilt nur bis zu dieser Ladeleistung (z. B. `50`), sonst `null`. |
 | `pricing_model` | Derzeit immer `simple_kwh_v1` (Grundgebühr + Preis pro kWh). |
+| `prices` | Preisabschnitte, aufsteigend nach `valid_from` (siehe unten). Mindestens einer. |
+| `promotion` | Zeitlich begrenzte Aktion mit `name`, `valid_from` (oder `null`), `valid_until` und den Aktionspreisen `monthly_fee` / `price_per_kwh` / `price_per_kwh_ac` (fehlt oder `null` = unverändert). Sonst `null`. |
+| `note` | Hinweis mit `text` und `target` (`tariff_name`, `price` oder `monthly`), sonst `null`. |
+| `ended_at` | Optional. Letzter Tag, an dem der Tarif gilt – auch für Bestandskunden. Fehlt das Feld, läuft er. |
+| `successor_id` | Optional. `id` des Tarifs, der diesen ablöst. |
+
+**Preisabschnitte (`prices`)**
+
+Jeder Abschnitt gilt ab `valid_from` bis zum Beginn des nächsten. Ändert ein Anbieter seine
+Preise, kommt ein neuer Abschnitt hinzu; die bisherigen bleiben stehen. So entsteht ein
+Preisverlauf, und Apps wissen, welcher Preis in welchem Monat galt.
+
+| Feld | Bedeutung |
+|---|---|
+| `valid_from` | Erster Tag, ab dem die Preise gelten (JJJJ-MM-TT). Nur beim ersten Abschnitt darf `null` stehen: gilt seit unbekannt. Ein Datum in der Zukunft ist erlaubt, etwa für angekündigte Preise. |
+| `new_contracts_only` | Optional, nicht beim ersten Abschnitt. `true`, wenn die neuen Preise nur für Verträge ab `valid_from` gelten und Bestandskunden die bisherigen behalten. |
 | `monthly_fee` | Reguläre Grundgebühr pro Monat in €, `0` wenn keine. |
 | `price_per_kwh` | Regulärer Preis pro kWh in € (DC). Bei einer Preisspanne der niedrigste Preis. |
 | `price_per_kwh_max` | Höchster Preis bei einer Preisspanne (z. B. dynamische Preise), sonst `null`. Dann ist `minimum_price` `true`. |
 | `transaction_fee` | Gebühr pro Ladevorgang in €, sonst `null`. |
 | `minimum_price` | `true`, wenn der Preis ein „ab“-Preis ist und an der Säule höher sein kann. |
 | `ac` | AC-Laden (Normalladen), `null` wenn dazu nichts bekannt ist. Objekt mit `available` (`false` = kein AC-Laden möglich), `price_per_kwh` (AC-Preis pro kWh in €, `null` wenn der Preis von der Ladesäule abhängt), `price_per_kwh_max` (höchster AC-Preis bei einer Spanne, sonst `null`), `minimum_price` („ab“-Preis wie oben) und `note` (Hinweis oder `null`). Ohne festen AC-Preis ist `note` Pflicht. |
-| `promotion` | Zeitlich begrenzte Aktion mit `name`, `valid_from` (oder `null`), `valid_until` und den Aktionspreisen `monthly_fee` / `price_per_kwh` / `price_per_kwh_ac` (fehlt oder `null` = unverändert). Sonst `null`. |
-| `note` | Hinweis mit `text` und `target` (`tariff_name`, `price` oder `monthly`), sonst `null`. |
-| `source_url` | Offizielle Quelle, die den Preis belegt. |
+| `source_url` | Offizielle Quelle, die die Preise dieses Abschnitts belegt. |
 | `checked_at` | Datum der letzten Prüfung anhand von `source_url` (JJJJ-MM-TT). |
 
 Oben in der Datei steht `updated_at`. Es wird bei jeder Änderung auf das aktuelle Datum
 gesetzt und bestimmt die Revision der veröffentlichten Datei.
 
-### Veröffentlichtes Format (`tariffs-v2.json`)
+### Veröffentlichtes Format (`tariffs-v3.json`)
 
 | Feld | Bedeutung |
 |---|---|
-| `schema_version` | Version des Formats, derzeit `2`. |
+| `schema_version` | Version des Formats, derzeit `3`. |
 | `revision` | Stand der Liste als Zahl (JJJJMMTT). |
 | `generated_at` | Zeitpunkt des Stands (ISO 8601). |
-| `data[]` | Ein Eintrag pro Tarif mit `id`, `provider_id`, `provider`, `tariff`, `bookable`, `url`, `max_power_kw`, `pricing_model`, `monthly`, `normal_monthly`, `price`, `price_max`, `normal_price`, `transaction_fee`, `minimum_price`, `promotion` (`name`, `valid_from`, `valid_until`), `footnote` (`text`, `target`) sowie für AC `ac_available`, `price_ac`, `price_ac_max`, `normal_price_ac`, `ac_minimum_price` und `ac_footnote`. |
+| `data[]` | Ein Eintrag pro Tarif mit `id`, `provider_id`, `provider`, `tariff`, `bookable`, `ended_at`, `successor_id`, `url`, `max_power_kw`, `pricing_model`, `footnote` (`text`, `target`), `promotion` und `prices`. |
 
-Läuft eine Aktion, stehen in `monthly` / `price` die Aktionspreise und in
-`normal_monthly` / `normal_price` die regulären Preise. Ob die Aktion gerade gilt, ergibt
-sich aus `valid_from` und `valid_until`. Für AC gilt dasselbe mit `price_ac` / `normal_price_ac`.
+`prices[]` enthält alle Preisabschnitte, aufsteigend nach `valid_from`, je mit `valid_from`
+(`null` = seit unbekannt), `new_contracts_only`, `monthly`, `price`, `price_max`,
+`transaction_fee`, `minimum_price` sowie für AC `ac_available`, `price_ac`, `price_ac_max`,
+`ac_minimum_price` und `ac_footnote`. Es gilt der letzte Abschnitt, dessen `valid_from`
+erreicht ist. Die Datei enthält keinen „aktuellen“ Preis; Leser bestimmen ihn selbst, damit
+angekündigte Preise ohne neue Veröffentlichung gültig werden.
+
+`promotion` hat `name`, `valid_from`, `valid_until` und die Aktionspreise `monthly`, `price`
+und `price_ac` (`null` = unverändert). Sie gelten nur zwischen `valid_from` und `valid_until`.
 
 `price` gilt für DC (Schnellladen). AC-Angaben: `ac_available` ist `true`, `false` (kein
 AC-Laden) oder `null` (unbekannt). Ist AC möglich, aber `price_ac` `null`, hängt der Preis
 von der Ladesäule ab; `ac_footnote` erklärt das. `price_max` / `price_ac_max` sind bei einer
-Preisspanne der höchste Preis, sonst `null`. Die AC-Felder sind neu und optional, ältere
-Leser der Datei können sie ignorieren.
+Preisspanne der höchste Preis, sonst `null`.
 
 ### Regeln
 
@@ -93,12 +112,17 @@ Leser der Datei können sie ignorieren.
    werden, wenn `source_url` auf die Preisseite oder das Preisblatt des Anbieters zeigt und
    der Preis dort tatsächlich steht.
 2. **IDs nie ändern oder wiederverwenden.** Ein umbenannter Tarif behält seine ID. Ein
-   nicht mehr buchbarer Tarif, der für Bestandskunden weiter gilt, bekommt `bookable: false`
-   und bleibt in der Liste. Erst wenn er ganz endet, wird er gelöscht; seine ID wird nicht
-   neu vergeben.
-3. **Reguläre Preise in `monthly_fee` / `price_per_kwh`, Aktionspreise nur in
-   `promotion`.** Abgelaufene Aktionen entfernen.
-4. **Nach jeder Änderung** `updated_at` setzen und `python3 scripts/build.py` ausführen.
+   nicht mehr buchbarer Tarif, der für Bestandskunden weiter gilt, bekommt `bookable: false`.
+3. **Nichts löschen.** Endet ein Tarif ganz, bekommt er `ended_at` (und, falls es ihn gibt,
+   `successor_id`) und bleibt in der Liste. Seine ID wird nicht neu vergeben.
+4. **Preisänderung = neuer Abschnitt.** Ändert der Anbieter Preise, kommt ein neuer Abschnitt
+   mit `valid_from` (Tag, ab dem die Preise gelten) und Quelle hinzu. Bisherige Abschnitte
+   bleiben unverändert.
+5. **Fehlerkorrektur = Abschnitt berichtigen.** War ein Wert falsch, wird er im betroffenen
+   Abschnitt korrigiert, ohne neuen Abschnitt.
+6. **Reguläre Preise in `prices`, Aktionspreise nur in `promotion`.** Abgelaufene Aktionen
+   entfernen.
+7. **Nach jeder Änderung** `updated_at` setzen und `python3 scripts/build.py` ausführen.
 
 ### Änderung vorschlagen
 
@@ -149,7 +173,7 @@ All information without guarantee. The provider's own prices always prevail.
 The current list is published automatically after every change:
 
 ```
-https://ev-tariffs.moritzclauss.de/tariffs-v2.json
+https://ev-tariffs.moritzclauss.de/tariffs-v3.json
 ```
 
 The file supports `ETag` / `If-None-Match`. Please fetch it no more than once an hour; the
@@ -160,7 +184,7 @@ list changes rarely.
 | Path | Content |
 |---|---|
 | `data/tariffs.json` | **The list.** The only file edited by hand or via pull request. |
-| `dist/tariffs-v2.json` | Generated from it and published. Do not edit by hand. |
+| `dist/tariffs-v3.json` | Generated from it and published. Do not edit by hand. |
 | `scripts/build.py` | Validates the list and generates `dist/`. |
 | `.github/ISSUE_TEMPLATE/` | Form for suggesting changes. |
 | `.github/workflows/` | Validates every change and publishes `dist/` after every change on `main`. |
@@ -187,49 +211,74 @@ list changes rarely.
 | `bookable` | Optional. `false` if the tariff can no longer be booked but still applies to existing customers. If missing, the tariff is bookable. |
 | `max_power_kw` | Applies only up to this charging power (e.g. `50`), otherwise `null`. |
 | `pricing_model` | Currently always `simple_kwh_v1` (monthly fee + price per kWh). |
+| `prices` | Price periods in ascending order of `valid_from` (see below). At least one. |
+| `promotion` | Limited-time offer with `name`, `valid_from` (or `null`), `valid_until` and the promotional prices `monthly_fee` / `price_per_kwh` / `price_per_kwh_ac` (missing or `null` = unchanged). Otherwise `null`. |
+| `note` | Note with `text` and `target` (`tariff_name`, `price` or `monthly`), otherwise `null`. |
+| `ended_at` | Optional. Last day the tariff applies, also for existing customers. If missing, it is running. |
+| `successor_id` | Optional. `id` of the tariff that replaces this one. |
+
+**Price periods (`prices`)**
+
+Each period applies from `valid_from` until the next one starts. When a provider changes its
+prices, a new period is added and earlier ones stay. This builds a price history, so apps know
+which price applied in which month.
+
+| Field | Meaning |
+|---|---|
+| `valid_from` | First day the prices apply (YYYY-MM-DD). Only the first period may be `null`: applies since an unknown date. A future date is allowed, e.g. for announced prices. |
+| `new_contracts_only` | Optional, not on the first period. `true` if the new prices apply only to contracts from `valid_from` on and existing customers keep the previous ones. |
 | `monthly_fee` | Regular monthly fee in €, `0` if none. |
 | `price_per_kwh` | Regular price per kWh in € (DC). For a price range, the lowest price. |
 | `price_per_kwh_max` | Highest price of a price range (e.g. dynamic pricing), otherwise `null`. `minimum_price` is then `true`. |
 | `transaction_fee` | Fee per charging session in €, otherwise `null`. |
 | `minimum_price` | `true` if the price is a “from” price and can be higher at the charger. |
 | `ac` | AC (normal) charging, `null` if unknown. Object with `available` (`false` = no AC charging), `price_per_kwh` (AC price per kWh in €, `null` if the price depends on the charger), `price_per_kwh_max` (highest AC price of a range, otherwise `null`), `minimum_price` (“from” price as above) and `note` (note or `null`). Without a fixed AC price, `note` is required. |
-| `promotion` | Limited-time offer with `name`, `valid_from` (or `null`), `valid_until` and the promotional prices `monthly_fee` / `price_per_kwh` / `price_per_kwh_ac` (missing or `null` = unchanged). Otherwise `null`. |
-| `note` | Note with `text` and `target` (`tariff_name`, `price` or `monthly`), otherwise `null`. |
-| `source_url` | Official source that confirms the price. |
+| `source_url` | Official source that confirms the prices of this period. |
 | `checked_at` | Date of the last check against `source_url` (YYYY-MM-DD). |
 
 `updated_at` at the top of the file is set to the current date with every change and
 determines the revision of the published file.
 
-### Published format (`tariffs-v2.json`)
+### Published format (`tariffs-v3.json`)
 
 | Field | Meaning |
 |---|---|
-| `schema_version` | Format version, currently `2`. |
+| `schema_version` | Format version, currently `3`. |
 | `revision` | Version of the list as a number (YYYYMMDD). |
 | `generated_at` | Timestamp of the version (ISO 8601). |
-| `data[]` | One entry per tariff with `id`, `provider_id`, `provider`, `tariff`, `bookable`, `url`, `max_power_kw`, `pricing_model`, `monthly`, `normal_monthly`, `price`, `price_max`, `normal_price`, `transaction_fee`, `minimum_price`, `promotion` (`name`, `valid_from`, `valid_until`), `footnote` (`text`, `target`) and, for AC, `ac_available`, `price_ac`, `price_ac_max`, `normal_price_ac`, `ac_minimum_price` and `ac_footnote`. |
+| `data[]` | One entry per tariff with `id`, `provider_id`, `provider`, `tariff`, `bookable`, `ended_at`, `successor_id`, `url`, `max_power_kw`, `pricing_model`, `footnote` (`text`, `target`), `promotion` and `prices`. |
 
-During a promotion, `monthly` / `price` hold the promotional prices and `normal_monthly` /
-`normal_price` the regular ones. Whether the promotion currently applies follows from
-`valid_from` and `valid_until`. The same applies to AC with `price_ac` / `normal_price_ac`.
+`prices[]` holds all price periods in ascending order of `valid_from`, each with `valid_from`
+(`null` = since an unknown date), `new_contracts_only`, `monthly`, `price`, `price_max`,
+`transaction_fee`, `minimum_price` and, for AC, `ac_available`, `price_ac`, `price_ac_max`,
+`ac_minimum_price` and `ac_footnote`. The last period whose `valid_from` has been reached
+applies. The file holds no “current” price; readers determine it themselves, so announced
+prices take effect without a new release.
+
+`promotion` has `name`, `valid_from`, `valid_until` and the promotional prices `monthly`,
+`price` and `price_ac` (`null` = unchanged). They apply only between `valid_from` and
+`valid_until`.
 
 `price` is the DC (fast charging) price. AC fields: `ac_available` is `true`, `false` (no AC
 charging) or `null` (unknown). If AC is possible but `price_ac` is `null`, the price depends on
 the charger; `ac_footnote` explains this. `price_max` / `price_ac_max` hold the highest price
-of a price range, otherwise `null`. The AC fields are new and optional; older readers of
-the file can ignore them.
+of a price range, otherwise `null`.
 
 ### Rules
 
 1. **Every price change needs an official source.** Only set `checked_at` if `source_url`
    points to the provider's pricing page or price sheet and the price actually appears there.
 2. **Never change or reuse IDs.** A renamed tariff keeps its ID. A tariff that can no longer
-   be booked but still applies to existing customers gets `bookable: false` and stays in the
-   list. Only once it ends completely is it removed; its ID is never reassigned.
-3. **Regular prices go in `monthly_fee` / `price_per_kwh`, promotional prices only in
-   `promotion`.** Remove expired promotions.
-4. **After every change**, set `updated_at` and run `python3 scripts/build.py`.
+   be booked but still applies to existing customers gets `bookable: false`.
+3. **Delete nothing.** When a tariff ends completely, it gets `ended_at` (and `successor_id`,
+   if there is one) and stays in the list. Its ID is never reassigned.
+4. **Price change = new period.** When a provider changes prices, add a new period with
+   `valid_from` (the day the prices apply) and a source. Earlier periods stay unchanged.
+5. **Correction = fix the period.** If a value was wrong, correct it in the affected period
+   without adding a new one.
+6. **Regular prices go in `prices`, promotional prices only in `promotion`.** Remove expired
+   promotions.
+7. **After every change**, set `updated_at` and run `python3 scripts/build.py`.
 
 ### Suggesting a change
 
