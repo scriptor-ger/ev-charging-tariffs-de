@@ -1145,6 +1145,7 @@
         {
           "valid_from": null,
           "monthly_fee": 10.0,
+          "yearly_fee": 119.99,
           "price_per_kwh": 0.42,
           "price_per_kwh_max": null,
           "transaction_fee": null,
@@ -1162,10 +1163,7 @@
         }
       ],
       "promotion": null,
-      "note": {
-        "text": "Jahresabo: 119,99 € pro Jahr, hier auf den Monat umgerechnet.",
-        "target": "monthly"
-      }
+      "note": null
     },
     {
       "id": "6c6c3d77-efce-4ae9-87e1-4b95a90282dc",
@@ -1177,6 +1175,7 @@
         {
           "valid_from": null,
           "monthly_fee": 5.0,
+          "yearly_fee": 59.99,
           "price_per_kwh": 0.53,
           "price_per_kwh_max": null,
           "transaction_fee": null,
@@ -1194,10 +1193,7 @@
         }
       ],
       "promotion": null,
-      "note": {
-        "text": "Jahresabo: 59,99 € pro Jahr, hier auf den Monat umgerechnet.",
-        "target": "monthly"
-      }
+      "note": null
     },
     {
       "id": "63cecd89-ce82-56ef-ab11-6ed13ec985fb",

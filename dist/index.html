@@ -127,7 +127,10 @@ function acText(period) {
   if (period.ac_available === null) return "–";
   return kwh(period.price_ac, period.price_ac_max, period.ac_minimum_price) || "variabel";
 }
-function feeText(monthly) { return monthly > 0 ? `${euro.format(monthly)}/Monat` : "keine"; }
+function feeText(monthly, yearly) {
+  if (yearly) return `${euro.format(yearly)}/Jahr`;
+  return monthly > 0 ? `${euro.format(monthly)}/Monat` : "keine";
+}
 
 /** Beendete Tarife bleiben in der Datei (Preisverlauf), erscheinen hier aber nicht. */
 function hasEnded(tariff) { return Boolean(tariff.ended_at) && day(tariff.ended_at) < today(); }
@@ -170,7 +173,7 @@ function priceGrid(period) {
     <div>${escape(dcLabel)}<b>${escape(kwh(period.price, period.price_max, period.minimum_price))}</b></div>
     ${low ? `<div>DC bis ${escape(kw(low.maxKW))}<b>${escape(euro.format(low.price))}</b></div>` : ""}
     <div>AC<b>${escape(acText(period))}</b></div>
-    <div>Grundgebühr<b>${escape(feeText(period.monthly))}</b></div>
+    <div>Grundgebühr<b>${escape(feeText(period.monthly, period.yearly))}</b></div>
     <div>Pro Ladevorgang<b>${period.transaction_fee ? escape(euro.format(period.transaction_fee)) : "–"}</b></div>
   </div>`;
 }
@@ -209,7 +212,7 @@ function tariffRow(tariff, { withProvider = false } = {}) {
     const who = upcoming.new_contracts_only ? " (nur neue Verträge)" : "";
     const low = lowPower(upcoming);
     const lowText = low ? ` (bis ${kw(low.maxKW)}: ${euro.format(low.price)})` : "";
-    notes.push(`<strong>Ab ${formatDate(upcoming.valid_from)}</strong>${who}: DC ${escape(kwh(upcoming.price, upcoming.price_max, upcoming.minimum_price) + lowText)}, AC ${escape(acText(upcoming))}, Grundgebühr ${escape(feeText(upcoming.monthly))}`);
+    notes.push(`<strong>Ab ${formatDate(upcoming.valid_from)}</strong>${who}: DC ${escape(kwh(upcoming.price, upcoming.price_max, upcoming.minimum_price) + lowText)}, AC ${escape(acText(upcoming))}, Grundgebühr ${escape(feeText(upcoming.monthly, upcoming.yearly))}`);
   }
   if (tariff.footnote) notes.push(escape(tariff.footnote.text));
   if (period.ac_footnote) notes.push("AC: " + escape(period.ac_footnote));

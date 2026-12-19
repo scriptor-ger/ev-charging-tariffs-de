@@ -82,6 +82,15 @@ def current_period(prices, today):
 def check_prices(period, where, errors):
     """Ein Preisabschnitt: Grundgebühr, Preis pro kWh (DC), Gebühr pro Ladevorgang und AC."""
     check_money(period.get("monthly_fee"), f"{where}.monthly_fee", errors, maximum=1000)
+    # Jahresabo: Grundgebühr pro Jahr. monthly_fee ist dann der auf den Monat umgerechnete Wert,
+    # damit Leser ohne yearly_fee weiter richtig vergleichen.
+    yearly_fee = period.get("yearly_fee")
+    if yearly_fee is not None:
+        check_money(yearly_fee, f"{where}.yearly_fee", errors, maximum=10000)
+        monthly = period.get("monthly_fee")
+        if isinstance(yearly_fee, (int, float)) and isinstance(monthly, (int, float)) \
+                and abs(round(yearly_fee / 12, 2) - monthly) > 0.001:
+            errors.append(f"{where}.monthly_fee: bei yearly_fee {yearly_fee} muss sie {round(yearly_fee / 12, 2)} sein")
     check_money(period.get("price_per_kwh"), f"{where}.price_per_kwh", errors, maximum=10)
     check_range(period, where, errors)
     check_money(period.get("transaction_fee"), f"{where}.transaction_fee", errors, maximum=100, allow_none=True)
@@ -286,6 +295,8 @@ def export_period(period):
         # true: gilt nur für Verträge, die ab valid_from abgeschlossen werden.
         "new_contracts_only": period.get("new_contracts_only", False),
         "monthly": period["monthly_fee"],
+        # Jahresabo: Grundgebühr pro Jahr, monthly ist dann der Monatsanteil. Sonst null.
+        "yearly": period.get("yearly_fee"),
         "price": period["price_per_kwh"],
         "price_max": period.get("price_per_kwh_max"),
         "transaction_fee": period.get("transaction_fee"),

@@ -76,7 +76,8 @@ Preisverlauf, und Apps wissen, welcher Preis in welchem Monat galt.
 |---|---|
 | `valid_from` | Erster Tag, ab dem die Preise gelten (JJJJ-MM-TT). Nur beim ersten Abschnitt darf `null` stehen: gilt seit unbekannt. Ein Datum in der Zukunft ist erlaubt, etwa für angekündigte Preise. |
 | `new_contracts_only` | Optional, nicht beim ersten Abschnitt. `true`, wenn die neuen Preise nur für Verträge ab `valid_from` gelten und Bestandskunden die bisherigen behalten. |
-| `monthly_fee` | Reguläre Grundgebühr pro Monat in €, `0` wenn keine. |
+| `monthly_fee` | Reguläre Grundgebühr pro Monat in €, `0` wenn keine. Bei einem Jahresabo der Monatsanteil von `yearly_fee`, auf Cent gerundet. |
+| `yearly_fee` | Optional. Grundgebühr pro Jahr in € bei einem Jahresabo, sonst weglassen oder `null`. |
 | `price_per_kwh` | Regulärer Preis pro kWh in € (DC). Bei einer Preisspanne der niedrigste Preis. |
 | `price_per_kwh_max` | Höchster Preis bei einer Preisspanne (z. B. dynamische Preise), sonst `null`. Dann ist `minimum_price` `true`. |
 | `transaction_fee` | Gebühr pro Ladevorgang in €, sonst `null`. |
@@ -100,7 +101,7 @@ gesetzt und bestimmt die Revision der veröffentlichten Datei.
 | `data[]` | Ein Eintrag pro Tarif mit `id`, `provider_id`, `provider`, `tariff`, `bookable`, `ended_at`, `successor_id`, `url`, `max_power_kw`, `pricing_model`, `footnote` (`text`, `target`), `promotion` und `prices`. |
 
 `prices[]` enthält alle Preisabschnitte, aufsteigend nach `valid_from`, je mit `valid_from`
-(`null` = seit unbekannt), `new_contracts_only`, `monthly`, `price`, `price_max`,
+(`null` = seit unbekannt), `new_contracts_only`, `monthly`, `yearly` (Grundgebühr pro Jahr bei einem Jahresabo, `monthly` ist dann der Monatsanteil; sonst `null`), `price`, `price_max`,
 `transaction_fee`, `minimum_price`, `price_low_power` und `low_power_max_kw` (günstigerer DC-Preis an Säulen bis zu dieser Leistung, sonst `null`) sowie für AC `ac_available`, `price_ac`, `price_ac_max`,
 `ac_minimum_price` und `ac_footnote`, außerdem `source_url`, `checked_at` und `checked_by`
 (siehe oben). Es gilt der letzte Abschnitt, dessen `valid_from`
@@ -282,7 +283,8 @@ which price applied in which month.
 |---|---|
 | `valid_from` | First day the prices apply (YYYY-MM-DD). Only the first period may be `null`: applies since an unknown date. A future date is allowed, e.g. for announced prices. |
 | `new_contracts_only` | Optional, not on the first period. `true` if the new prices apply only to contracts from `valid_from` on and existing customers keep the previous ones. |
-| `monthly_fee` | Regular monthly fee in €, `0` if none. |
+| `monthly_fee` | Regular monthly fee in €, `0` if none. For an annual plan, the monthly share of `yearly_fee`, rounded to the cent. |
+| `yearly_fee` | Optional. Fee per year in € for an annual plan, otherwise omitted or `null`. |
 | `price_per_kwh` | Regular price per kWh in € (DC). For a price range, the lowest price. |
 | `price_per_kwh_max` | Highest price of a price range (e.g. dynamic pricing), otherwise `null`. `minimum_price` is then `true`. |
 | `transaction_fee` | Fee per charging session in €, otherwise `null`. |
@@ -306,7 +308,7 @@ determines the revision of the published file.
 | `data[]` | One entry per tariff with `id`, `provider_id`, `provider`, `tariff`, `bookable`, `ended_at`, `successor_id`, `url`, `max_power_kw`, `pricing_model`, `footnote` (`text`, `target`), `promotion` and `prices`. |
 
 `prices[]` holds all price periods in ascending order of `valid_from`, each with `valid_from`
-(`null` = since an unknown date), `new_contracts_only`, `monthly`, `price`, `price_max`,
+(`null` = since an unknown date), `new_contracts_only`, `monthly`, `yearly` (fee per year for an annual plan, `monthly` is then the monthly share; otherwise `null`), `price`, `price_max`,
 `transaction_fee`, `minimum_price`, `price_low_power` and `low_power_max_kw` (cheaper DC price at chargers up to that power, otherwise `null`) and, for AC, `ac_available`, `price_ac`, `price_ac_max`,
 `ac_minimum_price` and `ac_footnote`, plus `source_url`, `checked_at` and `checked_by` (see
 above). The last period whose `valid_from` has been reached
