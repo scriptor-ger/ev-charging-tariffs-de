@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ladetarife Deutschland</title>
+<meta name="description" content="Offene Liste von Ladetarifen für E-Autos in Deutschland: heutige Preise, angekündigte Änderungen, Quelle und Prüfstand.">
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #f2f2f7; --card: #fff; --text: #000; --secondary: #6e6e73; --separator: #e5e5ea;
+    --accent: #007aff; --green: #248a3d; --green-bg: rgba(52, 199, 89, .15);
+    --gray-bg: rgba(142, 142, 147, .16); --orange: #c93400; --orange-bg: rgba(255, 149, 0, .15);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #000; --card: #1c1c1e; --text: #fff; --secondary: #98989d; --separator: #38383a;
+      --accent: #0a84ff; --green: #30d158; --green-bg: rgba(48, 209, 88, .18);
+      --gray-bg: rgba(142, 142, 147, .24); --orange: #ff9f0a; --orange-bg: rgba(255, 159, 10, .18);
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  main { max-width: 860px; margin: 0 auto; padding: 24px 16px 48px; }
+  h1 { font-size: 32px; margin: 8px 0 4px; letter-spacing: -.3px; }
+  h2 { font-size: 13px; font-weight: 600; color: var(--secondary); text-transform: uppercase;
+       letter-spacing: .3px; margin: 28px 16px 8px; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .lead { color: var(--secondary); margin: 0 0 4px; }
+  .stats { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 0; }
+  .card { background: var(--card); border-radius: 18px; overflow: hidden; }
+  .row { padding: 12px 16px; border-top: .5px solid var(--separator); }
+  .row:first-child { border-top: none; }
+  .head { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+  .name { font-weight: 600; }
+  .provider { color: var(--secondary); }
+  .tags { margin-left: auto; display: flex; gap: 6px; flex-wrap: wrap; }
+  .tag { display: inline-block; font-size: 11px; font-weight: 600; text-transform: uppercase;
+         letter-spacing: .2px; border-radius: 20px; padding: 2px 8px; white-space: nowrap; }
+  .tag.human { background: var(--green-bg); color: var(--green); }
+  .tag.ai { background: var(--gray-bg); color: var(--secondary); }
+  .tag.warn { background: var(--orange-bg); color: var(--orange); }
+  .prices { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px 12px; margin-top: 8px; }
+  .prices div { font-size: 12px; color: var(--secondary); }
+  .prices b { display: block; font-size: 15px; font-weight: 400; color: var(--text); font-variant-numeric: tabular-nums; }
+  .note { font-size: 13px; color: var(--secondary); margin-top: 6px; }
+  .note strong { color: var(--text); font-weight: 500; }
+  .search { width: 100%; font: inherit; padding: 10px 14px; border-radius: 12px; border: none;
+            background: var(--card); color: var(--text); margin-top: 20px; }
+  .search:focus { outline: 2px solid var(--accent); }
+  summary { cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary h2::after { content: " ›"; display: inline-block; margin-left: 4px; transition: transform .2s; }
+  details[open] summary h2::after { transform: rotate(90deg); }
+  .empty { padding: 12px 16px; color: var(--secondary); }
+  footer { color: var(--secondary); font-size: 13px; margin: 32px 16px 0; line-height: 1.6; }
+  @media (max-width: 520px) { .prices { grid-template-columns: repeat(2, minmax(0, 1fr)); } h1 { font-size: 28px; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Ladetarife Deutschland</h1>
+  <p class="lead">Offene Liste von Ladetarifen für E-Autos. Alle Angaben ohne Gewähr; maßgeblich sind die Preise des Anbieters.</p>
+  <p class="lead" id="stand">Liste wird geladen …</p>
+  <div class="stats" id="stats"></div>
+
+  <details id="review-box">
+    <summary><h2 id="review-title">Zu prüfen</h2></summary>
+    <p class="lead" style="margin: 0 16px 8px; font-size: 13px">Noch nicht von einem Menschen geprüft oder die Prüfung liegt länger als 30 Tage zurück – älteste zuerst.</p>
+    <div class="card" id="review"></div>
+  </details>
+
+  <input class="search" id="search" type="search" placeholder="Anbieter oder Tarif suchen" aria-label="Anbieter oder Tarif suchen">
+  <div id="providers"></div>
+
+  <footer>
+    Daten: <a href="tariffs-v3.json">tariffs-v3.json</a> · Lizenz CC BY 4.0 ·
+    <a href="https://github.com/scriptor-ger/ev-charging-tariffs-de">Projekt auf GitHub</a> (Änderungen vorschlagen)<br>
+    <a href="https://moritzclauss.de/impressum">Impressum</a> · <a href="https://moritzclauss.de/datenschutz">Datenschutz</a>
+  </footer>
+</main>
+<script>
+"use strict";
+// Prüfungen, die länger zurückliegen, gelten als fällig – wie in scripts/build.py.
+const STALE_AFTER_DAYS = 30;
+const DAY = 24 * 60 * 60 * 1000;
+
+const euro = new Intl.NumberFormat("de-DE", { style: "currency", currency: "EUR", minimumFractionDigits: 2, maximumFractionDigits: 3 });
+const dateFormat = new Intl.DateTimeFormat("de-DE", { day: "numeric", month: "long", year: "numeric" });
+
+function escape(text) {
+  return String(text).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+function day(value) { return value ? new Date(value + "T00:00:00") : null; }
+function today() { const d = new Date(); d.setHours(0, 0, 0, 0); return d; }
+function formatDate(value) { return dateFormat.format(day(value)); }
+
+/** Der heute geltende Abschnitt: der letzte, der begonnen hat; beginnen alle später, der erste. */
+function currentPeriod(prices) {
+  let current = prices[0];
+  for (const period of prices) {
+    if (!period.valid_from || day(period.valid_from) <= today()) current = period;
+  }
+  return current;
+}
+
+function kwh(price, max, minimum) {
+  if (price === null || price === undefined) return null;
+  if (max) return `${euro.format(price)} – ${euro.format(max)}`;
+  return (minimum ? "ab " : "") + euro.format(price);
+}
+function acText(period) {
+  if (period.ac_available === false) return "kein AC";
+  if (period.ac_available === null) return "–";
+  return kwh(period.price_ac, period.price_ac_max, period.ac_minimum_price) || "variabel";
+}
+function feeText(monthly) { return monthly > 0 ? `${euro.format(monthly)}/Monat` : "keine"; }
+
+function isDue(period) {
+  if (period.checked_by !== "human" || !period.checked_at) return true;
+  return (today() - day(period.checked_at)) / DAY > STALE_AFTER_DAYS;
+}
+
+function statusTags(period) {
+  const tags = [];
+  if (period.checked_by === "human") tags.push('<span class="tag human">Geprüft</span>');
+  else tags.push('<span class="tag ai">KI</span>');
+  if (period.checked_at && (today() - day(period.checked_at)) / DAY > STALE_AFTER_DAYS) {
+    tags.push('<span class="tag warn">Prüfung fällig</span>');
+  }
+  return tags.join("");
+}
+
+function statusText(period) {
+  if (period.checked_by === "human") {
+    return `Preise zuletzt am ${formatDate(period.checked_at)} von einem Menschen geprüft.`;
+  }
+  const stand = period.checked_at ? ` Stand: ${formatDate(period.checked_at)}.` : "";
+  return `Preise per KI recherchiert, noch nicht von einem Menschen geprüft.${stand}`;
+}
+
+function priceGrid(period) {
+  return `<div class="prices">
+    <div>DC<b>${escape(kwh(period.price, period.price_max, period.minimum_price))}</b></div>
+    <div>AC<b>${escape(acText(period))}</b></div>
+    <div>Grundgebühr<b>${escape(feeText(period.monthly))}</b></div>
+    <div>Pro Ladevorgang<b>${period.transaction_fee ? escape(euro.format(period.transaction_fee)) : "–"}</b></div>
+  </div>`;
+}
+
+function tariffRow(tariff, { withProvider = false } = {}) {
+  const period = currentPeriod(tariff.prices);
+  const name = tariff.tariff + (tariff.max_power_kw ? ` ≤ ${tariff.max_power_kw} kW` : "");
+  const extra = [];
+  if (tariff.ended_at && day(tariff.ended_at) < today()) extra.push('<span class="tag warn">Beendet</span>');
+  else if (!tariff.bookable) extra.push('<span class="tag ai">Nicht buchbar</span>');
+
+  const notes = [];
+  const promo = tariff.promotion;
+  if (promo && day(promo.valid_from) <= today() && today() <= day(promo.valid_until)) {
+    const parts = [];
+    if (promo.price !== null) parts.push(`DC ${euro.format(promo.price)}`);
+    if (promo.price_ac !== null) parts.push(`AC ${euro.format(promo.price_ac)}`);
+    if (promo.monthly !== null) parts.push(feeText(promo.monthly));
+    notes.push(`<strong>Aktion „${escape(promo.name)}“</strong> bis ${formatDate(promo.valid_until)}: ${escape(parts.join(", "))}`);
+  }
+  for (const upcoming of tariff.prices.filter(p => p.valid_from && day(p.valid_from) > today())) {
+    const who = upcoming.new_contracts_only ? " (nur neue Verträge)" : "";
+    notes.push(`<strong>Ab ${formatDate(upcoming.valid_from)}</strong>${who}: DC ${escape(kwh(upcoming.price, upcoming.price_max, upcoming.minimum_price))}, AC ${escape(acText(upcoming))}, Grundgebühr ${escape(feeText(upcoming.monthly))}`);
+  }
+  if (tariff.footnote) notes.push(escape(tariff.footnote.text));
+  if (period.ac_footnote) notes.push("AC: " + escape(period.ac_footnote));
+  const source = period.source_url || tariff.url;
+  notes.push(escape(statusText(period)) + (source ? ` <a href="${escape(source)}" rel="noopener">Quelle</a>` : ""));
+
+  return `<div class="row">
+    <div class="head">
+      ${withProvider ? `<span class="provider">${escape(tariff.provider)}</span>` : ""}
+      <span class="name">${escape(name)}</span>
+      <span class="tags">${extra.join("")}${statusTags(period)}</span>
+    </div>
+    ${priceGrid(period)}
+    ${notes.map(n => `<div class="note">${n}</div>`).join("")}
+  </div>`;
+}
+
+function render(data, query) {
+  const q = query.trim().toLocaleLowerCase("de");
+  const matches = t => !q || `${t.provider} ${t.tariff}`.toLocaleLowerCase("de").includes(q);
+  const tariffs = data.data.filter(matches);
+
+  const due = tariffs
+    .filter(t => !(t.ended_at && day(t.ended_at) < today()))
+    .map(t => ({ tariff: t, period: currentPeriod(t.prices) }))
+    .filter(e => isDue(e.period))
+    .sort((a, b) => (a.period.checked_at || "").localeCompare(b.period.checked_at || "")
+      || a.tariff.provider.localeCompare(b.tariff.provider, "de"));
+  document.getElementById("review-title").textContent = `Zu prüfen (${due.length})`;
+  document.getElementById("review").innerHTML = due.length
+    ? due.map(e => tariffRow(e.tariff, { withProvider: true })).join("")
+    : '<div class="empty">Alles geprüft.</div>';
+
+  const groups = new Map();
+  for (const tariff of tariffs) {
+    if (!groups.has(tariff.provider)) groups.set(tariff.provider, []);
+    groups.get(tariff.provider).push(tariff);
+  }
+  document.getElementById("providers").innerHTML = groups.size
+    ? [...groups].map(([provider, list]) =>
+        `<h2>${escape(provider)}</h2><div class="card">${list.map(t => tariffRow(t)).join("")}</div>`).join("")
+    : '<h2>Keine Treffer</h2>';
+}
+
+fetch("tariffs-v3.json", { cache: "no-cache" })
+  .then(response => { if (!response.ok) throw new Error(response.status); return response.json(); })
+  .then(data => {
+    const generated = new Date(data.generated_at);
+    document.getElementById("stand").textContent =
+      `Stand der Liste: ${dateFormat.format(generated)} · ${data.data.length} Tarife`;
+    const periods = data.data.map(t => currentPeriod(t.prices));
+    const human = periods.filter(p => p.checked_by === "human").length;
+    document.getElementById("stats").innerHTML =
+      `<span class="tag human">${human} geprüft</span><span class="tag ai">${periods.length - human} per KI recherchiert</span>`;
+    // Bei vielen offenen Prüfungen eingeklappt, damit die Liste nicht doppelt erscheint.
+    const dueCount = data.data.filter(t => isDue(currentPeriod(t.prices))).length;
+    document.getElementById("review-box").open = dueCount <= 10;
+    const search = document.getElementById("search");
+    search.addEventListener("input", () => render(data, search.value));
+    render(data, "");
+  })
+  .catch(() => {
+    document.getElementById("stand").textContent = "Die Liste konnte nicht geladen werden.";
+  });
+</script>
+</body>
+</html>

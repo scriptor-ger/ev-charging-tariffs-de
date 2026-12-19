@@ -21,6 +21,8 @@ OUTPUT = ROOT / "dist" / "tariffs-v3.json"
 
 SCHEMA_VERSION = 3  # Version des veröffentlichten Formats, siehe README
 STALE_AFTER_DAYS = 30
+# Wer einen Preisabschnitt zuletzt erfasst oder geprüft hat. Apps zeigen das an.
+CHECKED_BY = ("ai", "human")
 # Das veröffentlichte Format verlangt bei Aktionen ein Startdatum. Unbekannt = „seit jeher gültig“.
 UNKNOWN_PROMOTION_START = "2000-01-01"
 
@@ -105,6 +107,11 @@ def check_prices(period, where, errors):
     check_url(period.get("source_url"), f"{where}.source_url", errors)
     if period.get("checked_at") is not None and not period.get("source_url"):
         errors.append(f"{where}: checked_at ohne source_url – jede Prüfung braucht eine Quelle")
+    checked_by = period.get("checked_by")
+    if checked_by not in CHECKED_BY:
+        errors.append(f"{where}.checked_by: \"ai\" oder \"human\" erwartet, gefunden: {checked_by!r}")
+    elif checked_by == "human" and period.get("checked_at") is None:
+        errors.append(f"{where}: checked_by human nur mit checked_at – wann hast du geprüft?")
 
 
 def validate(data, today):
@@ -206,6 +213,8 @@ def validate(data, today):
                     warnings.append(f"{where}: noch nicht anhand einer offiziellen Quelle geprüft")
                 elif (today - checked_at).days > STALE_AFTER_DAYS:
                     warnings.append(f"{where}: zuletzt am {checked_at.isoformat()} geprüft")
+                if current.get("checked_by") != "human":
+                    warnings.append(f"{where}: noch nicht von einem Menschen geprüft")
 
         note = tariff.get("note")
         if note is not None and (not note.get("text") or note.get("target") not in ("tariff_name", "price", "monthly")):
@@ -272,6 +281,11 @@ def export_period(period):
         "price_ac_max": ac.get("price_per_kwh_max") if ac else None,
         "ac_minimum_price": bool(ac and ac.get("minimum_price")),
         "ac_footnote": ac.get("note") if ac else None,
+        # Herkunft: offizielle Quelle, Tag der letzten Prüfung und wer sie gemacht hat
+        # ("ai" = per KI recherchiert, "human" = von einem Menschen geprüft).
+        "source_url": period.get("source_url"),
+        "checked_at": period.get("checked_at"),
+        "checked_by": period["checked_by"],
     }
 
 

@@ -151,7 +151,8 @@
             "note": null
           },
           "source_url": null,
-          "checked_at": null
+          "checked_at": null,
+          "checked_by": "ai"
         },
         {
           "valid_from": "2027-01-01",
@@ -168,7 +169,8 @@
             "note": null
           },
           "source_url": "https://www.aral.de/de/global/retail/pulse/tarife-bezahlmethoden.html",
-          "checked_at": "2026-12-19"
+          "checked_at": "2026-12-19",
+          "checked_by": "ai"
         }
       ],
       "promotion": null,
@@ -199,7 +201,8 @@
             "note": "Preis je nach Ladesäule."
           },
           "source_url": null,
-          "checked_at": null
+          "checked_at": null,
+          "checked_by": "ai"
         }
       ],
       "promotion": {
@@ -233,7 +236,8 @@
             "note": "Preis je nach Ladesäule."
           },
           "source_url": null,
-          "checked_at": null
+          "checked_at": null,
+          "checked_by": "ai"
         }
       ],
       "promotion": {
@@ -267,7 +271,8 @@
             "note": null
           },
           "source_url": null,
-          "checked_at": null
+          "checked_at": null,
+          "checked_by": "ai"
         }
       ],
       "promotion": null,
@@ -295,7 +300,8 @@
             "note": null
           },
           "source_url": null,
-          "checked_at": null
+          "checked_at": null,
+          "checked_by": "ai"
         }
       ],
       "promotion": null,
@@ -323,7 +329,8 @@
             "note": null
           },
           "source_url": null,
-          "checked_at": null
+          "checked_at": null,
+          "checked_by": "ai"
         }
       ],
       "promotion": null,
@@ -351,7 +358,8 @@
             "note": null
           },
           "source_url": null,
-          "checked_at": null
+          "checked_at": null,
+          "checked_by": "ai"
         }
       ],
       "promotion": null,
@@ -379,7 +387,8 @@
             "note": null
           },
           "source_url": null,
-          "checked_at": null
+          "checked_at": null,
+          "checked_by": "ai"
         }
       ],
       "promotion": null,
@@ -407,7 +416,8 @@
             "note": null
           },
           "source_url": null,
-          "checked_at": null
+          "checked_at": null,
+          "checked_by": "ai"
         }
       ],
       "promotion": null,
@@ -435,7 +445,8 @@
             "note": "Preis je nach Ladesäule."
           },
           "source_url": null,
-          "checked_at": null
+          "checked_at": null,
+          "checked_by": "ai"
         }
       ],
       "promotion": null,
@@ -463,7 +474,8 @@
             "note": "Preis an E.ON-Ladesäulen."
           },
           "source_url": null,
-          "checked_at": null
+          "checked_at": null,
+          "checked_by": "ai"
         }
       ],
       "promotion": null,
@@ -485,7 +497,8 @@
           "minimum_price": false,
           "ac": null,
           "source_url": null,
-          "checked_at": null
+          "checked_at": null,
+          "checked_by": "ai"
         }
       ],
       "promotion": null,
@@ -517,7 +530,8 @@
             "note": "Preis je nach Ladesäule."
           },
           "source_url": null,
-          "checked_at": null
+          "checked_at": null,
+          "checked_by": "ai"
         }
       ],
       "promotion": null,
@@ -545,7 +559,8 @@
             "note": "0,55 € bei ausgewählten Partnern."
           },
           "source_url": null,
-          "checked_at": null
+          "checked_at": null,
+          "checked_by": "ai"
         }
       ],
       "promotion": null,
@@ -573,7 +588,8 @@
             "note": "Preis je nach Ladesäule."
           },
           "source_url": null,
-          "checked_at": null
+          "checked_at": null,
+          "checked_by": "ai"
         }
       ],
       "promotion": null,
@@ -595,7 +611,8 @@
           "minimum_price": false,
           "ac": null,
           "source_url": null,
-          "checked_at": null
+          "checked_at": null,
+          "checked_by": "ai"
         }
       ],
       "promotion": null,
@@ -623,7 +640,8 @@
             "note": null
           },
           "source_url": "https://www.enbw.com/presse/enbw-sommer-preisaktion-laden-5-cent-rabatt.html",
-          "checked_at": "2026-12-19"
+          "checked_at": "2026-12-19",
+          "checked_by": "ai"
         },
         {
           "valid_from": "2026-12-15",
@@ -640,7 +658,8 @@
             "note": null
           },
           "source_url": "https://www.goingelectric.de/2026/12/01/news/enbw-laden-wird-ab-15-dezember-2-cent-pro-kwh-guenstiger/",
-          "checked_at": null
+          "checked_at": null,
+          "checked_by": "ai"
         }
       ],
       "promotion": null,
@@ -668,7 +687,8 @@
             "note": null
           },
           "source_url": "https://www.enbw.com/presse/enbw-sommer-preisaktion-laden-5-cent-rabatt.html",
-          "checked_at": "2026-12-19"
+          "checked_at": "2026-12-19",
+          "checked_by": "ai"
         },
         {
           "valid_from": "2026-12-15",
@@ -685,7 +705,8 @@
             "note": null
           },
           "source_url": "https://www.goingelectric.de/2026/12/01/news/enbw-laden-wird-ab-15-dezember-2-cent-pro-kwh-guenstiger/",
-          "checked_at": null
+          "checked_at": null,
+          "checked_by": "ai"
         }
       ],
       "promotion": null,
@@ -713,7 +734,8 @@
             "note": null
           },
           "source_url": "https://www.enbw.com/presse/enbw-sommer-preisaktion-laden-5-cent-rabatt.html",
-          "checked_at": "2026-12-19"
+          "checked_at": "2026-12-19",
+          "checked_by": "ai"
         },
         {
           "valid_from": "2026-12-15",
@@ -730,7 +752,8 @@
             "note": null
           },
           "source_url": "https://www.goingelectric.de/2026/12/01/news/enbw-laden-wird-ab-15-dezember-2-cent-pro-kwh-guenstiger/",
-          "checked_at": null
+          "checked_at": null,
+          "checked_by": "ai"
         }
       ],
       "promotion": null,
@@ -758,7 +781,8 @@
             "note": null
           },
           "source_url": null,
-          "checked_at": null
+          "checked_at": null,
+          "checked_by": "ai"
         }
       ],
       "promotion": null,
@@ -786,7 +810,8 @@
             "note": null
           },
           "source_url": null,
-          "checked_at": null
+          "checked_at": null,
+          "checked_by": "ai"
         }
       ],
       "promotion": null,
@@ -814,7 +839,8 @@
             "note": "0,52 € im eigenen Netz, 0,62 € bei Partnern."
           },
           "source_url": null,
-          "checked_at": null
+          "checked_at": null,
+          "checked_by": "ai"
         }
       ],
       "promotion": null,
@@ -842,7 +868,8 @@
             "note": "Kein AC-Laden im eigenen Netz."
           },
           "source_url": null,
-          "checked_at": null
+          "checked_at": null,
+          "checked_by": "ai"
         }
       ],
       "promotion": null,
@@ -870,7 +897,8 @@
             "note": "Kein AC-Laden im eigenen Netz."
           },
           "source_url": null,
-          "checked_at": null
+          "checked_at": null,
+          "checked_by": "ai"
         }
       ],
       "promotion": null,
@@ -898,7 +926,8 @@
             "note": null
           },
           "source_url": null,
-          "checked_at": null
+          "checked_at": null,
+          "checked_by": "ai"
         }
       ],
       "promotion": null,
@@ -926,7 +955,8 @@
             "note": null
           },
           "source_url": null,
-          "checked_at": null
+          "checked_at": null,
+          "checked_by": "ai"
         }
       ],
       "promotion": null,
@@ -954,7 +984,8 @@
             "note": null
           },
           "source_url": null,
-          "checked_at": null
+          "checked_at": null,
+          "checked_by": "ai"
         }
       ],
       "promotion": null,
@@ -982,7 +1013,8 @@
             "note": null
           },
           "source_url": null,
-          "checked_at": null
+          "checked_at": null,
+          "checked_by": "ai"
         }
       ],
       "promotion": null,
@@ -1010,7 +1042,8 @@
             "note": "Kein AC-Laden im eigenen Netz."
           },
           "source_url": null,
-          "checked_at": null
+          "checked_at": null,
+          "checked_by": "ai"
         }
       ],
       "promotion": null,
@@ -1038,7 +1071,8 @@
             "note": "Niedrigpreis. Standardpreis 0,72 €, Hochpreis 0,82 €."
           },
           "source_url": null,
-          "checked_at": null
+          "checked_at": null,
+          "checked_by": "ai"
         }
       ],
       "promotion": {
@@ -1075,7 +1109,8 @@
             "note": "Niedrigpreis. Standardpreis 0,62 €, Hochpreis 0,82 €."
           },
           "source_url": null,
-          "checked_at": null
+          "checked_at": null,
+          "checked_by": "ai"
         }
       ],
       "promotion": {
@@ -1112,7 +1147,8 @@
             "note": null
           },
           "source_url": null,
-          "checked_at": null
+          "checked_at": null,
+          "checked_by": "ai"
         }
       ],
       "promotion": null,
@@ -1140,7 +1176,8 @@
             "note": null
           },
           "source_url": null,
-          "checked_at": null
+          "checked_at": null,
+          "checked_by": "ai"
         }
       ],
       "promotion": null,
@@ -1168,7 +1205,8 @@
             "note": null
           },
           "source_url": null,
-          "checked_at": null
+          "checked_at": null,
+          "checked_by": "ai"
         }
       ],
       "promotion": null,
@@ -1196,7 +1234,8 @@
             "note": null
           },
           "source_url": null,
-          "checked_at": null
+          "checked_at": null,
+          "checked_by": "ai"
         }
       ],
       "promotion": null,
@@ -1224,7 +1263,8 @@
             "note": null
           },
           "source_url": null,
-          "checked_at": null
+          "checked_at": null,
+          "checked_by": "ai"
         }
       ],
       "promotion": null,
@@ -1252,7 +1292,8 @@
             "note": "0,52 € an Shell-Ladesäulen, ab 0,54 € im Roaming."
           },
           "source_url": null,
-          "checked_at": null
+          "checked_at": null,
+          "checked_by": "ai"
         }
       ],
       "promotion": null,
@@ -1283,7 +1324,8 @@
             "note": "0,39 € an Shell-Ladesäulen, ab 0,54 € im Roaming."
           },
           "source_url": null,
-          "checked_at": null
+          "checked_at": null,
+          "checked_by": "ai"
         }
       ],
       "promotion": null,
@@ -1314,7 +1356,8 @@
             "note": "Preis im eigenen Netz."
           },
           "source_url": null,
-          "checked_at": null
+          "checked_at": null,
+          "checked_by": "ai"
         }
       ],
       "promotion": {
@@ -1348,7 +1391,8 @@
             "note": "Preis im eigenen Netz."
           },
           "source_url": null,
-          "checked_at": null
+          "checked_at": null,
+          "checked_by": "ai"
         }
       ],
       "promotion": {
@@ -1382,7 +1426,8 @@
             "note": null
           },
           "source_url": null,
-          "checked_at": null
+          "checked_at": null,
+          "checked_by": "ai"
         }
       ],
       "promotion": null,

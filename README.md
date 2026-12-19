@@ -22,13 +22,18 @@ https://ev-tariffs.moritzclauss.de/tariffs-v3.json
 Die Datei unterstützt `ETag` bzw. `If-None-Match`. Bitte nicht öfter als einmal pro Stunde
 abrufen, die Liste ändert sich selten.
 
+Lesbar als Webseite, mit heutigen Preisen, angekündigten Änderungen, Quelle und Prüfstand:
+[ev-tariffs.moritzclauss.de](https://ev-tariffs.moritzclauss.de/). Oben stehen die Tarife,
+die als Nächstes geprüft werden sollten.
+
 ### Aufbau
 
 | Pfad | Inhalt |
 |---|---|
 | `data/tariffs.json` | **Die Liste.** Nur diese Datei wird von Hand bzw. per Pull Request geändert. |
 | `dist/tariffs-v3.json` | Daraus erzeugt und veröffentlicht. Nicht von Hand ändern. |
-| `scripts/build.py` | Prüft die Liste und erzeugt `dist/`. |
+| `dist/index.html` | Webseite der Liste. Liest `tariffs-v3.json` im Browser; kein eigener Datenstand. |
+| `scripts/build.py` | Prüft die Liste und erzeugt `dist/tariffs-v3.json`. |
 | `.github/ISSUE_TEMPLATE/` | Formular für Änderungsvorschläge. |
 | `.github/workflows/` | Prüft jede Änderung und veröffentlicht `dist/` nach jeder Änderung auf `main`. |
 
@@ -78,6 +83,7 @@ Preisverlauf, und Apps wissen, welcher Preis in welchem Monat galt.
 | `ac` | AC-Laden (Normalladen), `null` wenn dazu nichts bekannt ist. Objekt mit `available` (`false` = kein AC-Laden möglich), `price_per_kwh` (AC-Preis pro kWh in €, `null` wenn der Preis von der Ladesäule abhängt), `price_per_kwh_max` (höchster AC-Preis bei einer Spanne, sonst `null`), `minimum_price` („ab“-Preis wie oben) und `note` (Hinweis oder `null`). Ohne festen AC-Preis ist `note` Pflicht. |
 | `source_url` | Offizielle Quelle, die die Preise dieses Abschnitts belegt. |
 | `checked_at` | Datum der letzten Prüfung anhand von `source_url` (JJJJ-MM-TT). |
+| `checked_by` | Wer den Abschnitt zuletzt erfasst oder geprüft hat: `"ai"` (per KI recherchiert) oder `"human"` (von einem Menschen geprüft, nur mit `checked_at`). Apps zeigen das an. |
 
 Oben in der Datei steht `updated_at`. Es wird bei jeder Änderung auf das aktuelle Datum
 gesetzt und bestimmt die Revision der veröffentlichten Datei.
@@ -94,7 +100,8 @@ gesetzt und bestimmt die Revision der veröffentlichten Datei.
 `prices[]` enthält alle Preisabschnitte, aufsteigend nach `valid_from`, je mit `valid_from`
 (`null` = seit unbekannt), `new_contracts_only`, `monthly`, `price`, `price_max`,
 `transaction_fee`, `minimum_price` sowie für AC `ac_available`, `price_ac`, `price_ac_max`,
-`ac_minimum_price` und `ac_footnote`. Es gilt der letzte Abschnitt, dessen `valid_from`
+`ac_minimum_price` und `ac_footnote`, außerdem `source_url`, `checked_at` und `checked_by`
+(siehe oben). Es gilt der letzte Abschnitt, dessen `valid_from`
 erreicht ist. Die Datei enthält keinen „aktuellen“ Preis; Leser bestimmen ihn selbst, damit
 angekündigte Preise ohne neue Veröffentlichung gültig werden.
 
@@ -129,18 +136,21 @@ ein. Gezahlte Ladevorgänge speichert die App ohnehin mit ihren tatsächlichen K
 1. **Jede Preisänderung braucht eine offizielle Quelle.** `checked_at` darf nur gesetzt
    werden, wenn `source_url` auf die Preisseite oder das Preisblatt des Anbieters zeigt und
    der Preis dort tatsächlich steht.
-2. **IDs nie ändern oder wiederverwenden.** Ein umbenannter Tarif behält seine ID. Ein
+2. **Ehrlich angeben, wer geprüft hat.** Ändert oder recherchiert eine KI einen Abschnitt,
+   steht `checked_by` auf `"ai"`. Erst wenn ein Mensch den Preis selbst auf der offiziellen
+   Seite nachgesehen hat, wird es `"human"` – mit dem Datum in `checked_at`.
+3. **IDs nie ändern oder wiederverwenden.** Ein umbenannter Tarif behält seine ID. Ein
    nicht mehr buchbarer Tarif, der für Bestandskunden weiter gilt, bekommt `bookable: false`.
-3. **Nichts löschen.** Endet ein Tarif ganz, bekommt er `ended_at` (und, falls es ihn gibt,
+4. **Nichts löschen.** Endet ein Tarif ganz, bekommt er `ended_at` (und, falls es ihn gibt,
    `successor_id`) und bleibt in der Liste. Seine ID wird nicht neu vergeben.
-4. **Preisänderung = neuer Abschnitt.** Ändert der Anbieter Preise, kommt ein neuer Abschnitt
+5. **Preisänderung = neuer Abschnitt.** Ändert der Anbieter Preise, kommt ein neuer Abschnitt
    mit `valid_from` (Tag, ab dem die Preise gelten) und Quelle hinzu. Bisherige Abschnitte
    bleiben unverändert.
-5. **Fehlerkorrektur = Abschnitt berichtigen.** War ein Wert falsch, wird er im betroffenen
+6. **Fehlerkorrektur = Abschnitt berichtigen.** War ein Wert falsch, wird er im betroffenen
    Abschnitt korrigiert, ohne neuen Abschnitt.
-6. **Reguläre Preise in `prices`, Aktionspreise nur in `promotion`.** Abgelaufene Aktionen
+7. **Reguläre Preise in `prices`, Aktionspreise nur in `promotion`.** Abgelaufene Aktionen
    entfernen.
-7. **Nach jeder Änderung** `updated_at` setzen und `python3 scripts/build.py` ausführen.
+8. **Nach jeder Änderung** `updated_at` setzen und `python3 scripts/build.py` ausführen.
 
 ### Änderung vorschlagen
 
@@ -161,9 +171,9 @@ keine Fehler, sie zeigen offene Arbeit.
 
 ### Stand
 
-Die Liste beruht auf einer älteren Übersicht (Stand unbekannt, teilweise nicht mehr
-aktuell). Noch kein Tarif ist anhand einer offiziellen Quelle geprüft. Das ist die erste
-Aufgabe.
+Die Liste beruht auf einer älteren Übersicht und wurde per KI recherchiert. Noch kein Tarif
+ist von einem Menschen anhand einer offiziellen Quelle geprüft. Das ist die erste Aufgabe;
+die Webseite zeigt, wo es noch fehlt.
 
 ### Lizenz
 
@@ -197,13 +207,18 @@ https://ev-tariffs.moritzclauss.de/tariffs-v3.json
 The file supports `ETag` / `If-None-Match`. Please fetch it no more than once an hour; the
 list changes rarely.
 
+Readable as a web page with today's prices, announced changes, source and review status:
+[ev-tariffs.moritzclauss.de](https://ev-tariffs.moritzclauss.de/). Tariffs that should be
+reviewed next are listed at the top.
+
 ### Structure
 
 | Path | Content |
 |---|---|
 | `data/tariffs.json` | **The list.** The only file edited by hand or via pull request. |
 | `dist/tariffs-v3.json` | Generated from it and published. Do not edit by hand. |
-| `scripts/build.py` | Validates the list and generates `dist/`. |
+| `dist/index.html` | Web page of the list. Reads `tariffs-v3.json` in the browser; holds no data of its own. |
+| `scripts/build.py` | Validates the list and generates `dist/tariffs-v3.json`. |
 | `.github/ISSUE_TEMPLATE/` | Form for suggesting changes. |
 | `.github/workflows/` | Validates every change and publishes `dist/` after every change on `main`. |
 
@@ -253,6 +268,7 @@ which price applied in which month.
 | `ac` | AC (normal) charging, `null` if unknown. Object with `available` (`false` = no AC charging), `price_per_kwh` (AC price per kWh in €, `null` if the price depends on the charger), `price_per_kwh_max` (highest AC price of a range, otherwise `null`), `minimum_price` (“from” price as above) and `note` (note or `null`). Without a fixed AC price, `note` is required. |
 | `source_url` | Official source that confirms the prices of this period. |
 | `checked_at` | Date of the last check against `source_url` (YYYY-MM-DD). |
+| `checked_by` | Who last entered or checked the period: `"ai"` (researched by AI) or `"human"` (checked by a person, only with `checked_at`). Apps show this. |
 
 `updated_at` at the top of the file is set to the current date with every change and
 determines the revision of the published file.
@@ -269,7 +285,8 @@ determines the revision of the published file.
 `prices[]` holds all price periods in ascending order of `valid_from`, each with `valid_from`
 (`null` = since an unknown date), `new_contracts_only`, `monthly`, `price`, `price_max`,
 `transaction_fee`, `minimum_price` and, for AC, `ac_available`, `price_ac`, `price_ac_max`,
-`ac_minimum_price` and `ac_footnote`. The last period whose `valid_from` has been reached
+`ac_minimum_price` and `ac_footnote`, plus `source_url`, `checked_at` and `checked_by` (see
+above). The last period whose `valid_from` has been reached
 applies. The file holds no “current” price; readers determine it themselves, so announced
 prices take effect without a new release.
 
@@ -304,17 +321,20 @@ month there. The app stores charging sessions with their actual cost anyway.
 
 1. **Every price change needs an official source.** Only set `checked_at` if `source_url`
    points to the provider's pricing page or price sheet and the price actually appears there.
-2. **Never change or reuse IDs.** A renamed tariff keeps its ID. A tariff that can no longer
+2. **Say honestly who checked.** If an AI changes or researches a period, `checked_by` is
+   `"ai"`. Only when a person has looked up the price on the official page themselves does it
+   become `"human"` – with the date in `checked_at`.
+3. **Never change or reuse IDs.** A renamed tariff keeps its ID. A tariff that can no longer
    be booked but still applies to existing customers gets `bookable: false`.
-3. **Delete nothing.** When a tariff ends completely, it gets `ended_at` (and `successor_id`,
+4. **Delete nothing.** When a tariff ends completely, it gets `ended_at` (and `successor_id`,
    if there is one) and stays in the list. Its ID is never reassigned.
-4. **Price change = new period.** When a provider changes prices, add a new period with
+5. **Price change = new period.** When a provider changes prices, add a new period with
    `valid_from` (the day the prices apply) and a source. Earlier periods stay unchanged.
-5. **Correction = fix the period.** If a value was wrong, correct it in the affected period
+6. **Correction = fix the period.** If a value was wrong, correct it in the affected period
    without adding a new one.
-6. **Regular prices go in `prices`, promotional prices only in `promotion`.** Remove expired
+7. **Regular prices go in `prices`, promotional prices only in `promotion`.** Remove expired
    promotions.
-7. **After every change**, set `updated_at` and run `python3 scripts/build.py`.
+8. **After every change**, set `updated_at` and run `python3 scripts/build.py`.
 
 ### Suggesting a change
 
@@ -335,8 +355,9 @@ errors; they show open work.
 
 ### Status
 
-The list is based on an older overview (date unknown, partly outdated). No tariff has been
-checked against an official source yet. That is the first task.
+The list is based on an older overview and was researched by AI. No tariff has been checked
+by a person against an official source yet. That is the first task; the web page shows where
+checks are missing.
 
 ### License
 
