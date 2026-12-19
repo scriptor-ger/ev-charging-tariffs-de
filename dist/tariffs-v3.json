@@ -976,9 +976,9 @@
           "price_ac_max": null,
           "ac_minimum_price": false,
           "ac_footnote": "Kein AC-Laden im eigenen Netz.",
-          "source_url": null,
-          "checked_at": null,
-          "checked_by": "ai"
+          "source_url": "https://www.fastnedcharging.com/de/laden/tarife",
+          "checked_at": "2026-12-19",
+          "checked_by": "human"
         }
       ]
     },
