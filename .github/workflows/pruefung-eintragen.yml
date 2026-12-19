@@ -11,9 +11,9 @@ permissions:
   issues: write
   actions: write
 
-concurrency:
-  group: pruefung-eintragen
-  cancel-in-progress: false
+# Bewusst ohne concurrency-Gruppe: Sie behält nur einen wartenden Lauf und verwirft die übrigen.
+# Stattdessen trägt jeder Lauf auf dem neuesten Stand von main ein und versucht es bei einem
+# abgewiesenen Push erneut.
 
 jobs:
   eintragen:
@@ -26,26 +26,40 @@ jobs:
       NUMBER: ${{ github.event.issue.number }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - id: apply
-        name: Prüfung eintragen
+        name: Prüfung eintragen, speichern und veröffentlichen
         env:
           ISSUE_BODY: ${{ github.event.issue.body }}
-        run: python3 scripts/apply_check.py
-      - name: Speichern und veröffentlichen
-        env:
-          MESSAGE: ${{ steps.apply.outputs.message }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/tariffs.json dist/tariffs-v3.json
-          git commit -m "$MESSAGE (#$NUMBER)"
-          git push
-          # Pushes mit dem Workflow-Token starten keine Workflows; Veröffentlichen ausdrücklich anstoßen.
-          gh workflow run pruefen-und-veroeffentlichen.yml --ref main
-          gh issue close "$NUMBER" --comment "$MESSAGE Wird in wenigen Minuten veröffentlicht."
+          for attempt in 1 2 3 4 5; do
+            git fetch -q origin main
+            git reset -q --hard origin/main
+            python3 scripts/apply_check.py
+            if git diff --quiet; then
+              # Heute schon gemeldet (z. B. doppelt abgeschickt): nichts zu ändern.
+              gh issue close "$NUMBER" --comment "War heute schon als geprüft eingetragen – nichts zu tun."
+              exit 0
+            fi
+            message=$(sed -n 's/^message=//p' "$GITHUB_OUTPUT" | tail -1)
+            git add data/tariffs.json dist/tariffs-v3.json
+            git commit -q -m "$message (#$NUMBER)"
+            if git push -q origin HEAD:main; then
+              # Pushes mit dem Workflow-Token starten keine Workflows; Veröffentlichen ausdrücklich anstoßen.
+              gh workflow run pruefen-und-veroeffentlichen.yml --ref main
+              gh issue close "$NUMBER" --comment "$message Wird in wenigen Minuten veröffentlicht."
+              exit 0
+            fi
+            sleep $((attempt * 5))
+          done
+          echo "message=Speichern fehlgeschlagen, bitte noch einmal melden." >> "$GITHUB_OUTPUT"
+          exit 1
       - name: Fehler melden
         if: failure()
         env:

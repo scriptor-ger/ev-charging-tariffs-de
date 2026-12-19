@@ -566,7 +566,7 @@
       "prices": [
         {
           "valid_from": null,
-          "monthly_fee": 6.99,
+          "monthly_fee": 4.99,
           "price_per_kwh": 0.55,
           "price_per_kwh_max": null,
           "transaction_fee": null,
@@ -578,9 +578,9 @@
             "minimum_price": false,
             "note": "Preis an E.ON-Ladesäulen."
           },
-          "source_url": null,
-          "checked_at": null,
-          "checked_by": "ai"
+          "source_url": "https://www.eon.de/de/pk/e-mobility/unterwegs.html",
+          "checked_at": "2026-12-19",
+          "checked_by": "human"
         }
       ],
       "promotion": null,
@@ -660,16 +660,19 @@
             "available": true,
             "price_per_kwh": 0.52,
             "price_per_kwh_max": null,
-            "minimum_price": true,
-            "note": "0,55 € bei ausgewählten Partnern."
+            "minimum_price": false,
+            "note": null
           },
-          "source_url": null,
-          "checked_at": null,
-          "checked_by": "ai"
+          "source_url": "https://www.elli.eco/de/privatkunden/produkte/ladetarife",
+          "checked_at": "2026-12-19",
+          "checked_by": "human"
         }
       ],
       "promotion": null,
-      "note": null
+      "note": {
+        "text": "DC bei ausgewählten Partnern 0,55 €/kWh.",
+        "target": "price"
+      }
     },
     {
       "id": "9ff61a43-ac28-5c01-8e73-26cf8f1b83b5",
@@ -721,7 +724,8 @@
         }
       ],
       "promotion": null,
-      "note": null
+      "note": null,
+      "ended_at": "2026-12-18"
     },
     {
       "id": "d5efaaa5-8642-5d70-ae8f-077b099d290c",
@@ -946,12 +950,12 @@
             "available": true,
             "price_per_kwh": 0.52,
             "price_per_kwh_max": null,
-            "minimum_price": true,
-            "note": "0,52 € im eigenen Netz, 0,62 € bei Partnern."
+            "minimum_price": false,
+            "note": null
           },
-          "source_url": null,
-          "checked_at": null,
-          "checked_by": "ai"
+          "source_url": "https://www.ewe-go.de/ladetarif/",
+          "checked_at": "2026-12-19",
+          "checked_by": "human"
         }
       ],
       "promotion": null,
