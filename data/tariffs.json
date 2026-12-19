@@ -152,6 +152,23 @@
           },
           "source_url": null,
           "checked_at": null
+        },
+        {
+          "valid_from": "2027-01-01",
+          "monthly_fee": 0,
+          "price_per_kwh": 0.52,
+          "price_per_kwh_max": null,
+          "transaction_fee": null,
+          "minimum_price": false,
+          "ac": {
+            "available": true,
+            "price_per_kwh": 0.52,
+            "price_per_kwh_max": null,
+            "minimum_price": false,
+            "note": null
+          },
+          "source_url": "https://www.aral.de/de/global/retail/pulse/tarife-bezahlmethoden.html",
+          "checked_at": "2026-12-19"
         }
       ],
       "promotion": null,
@@ -594,6 +611,23 @@
         {
           "valid_from": null,
           "monthly_fee": 11.99,
+          "price_per_kwh": 0.39,
+          "price_per_kwh_max": null,
+          "transaction_fee": null,
+          "minimum_price": false,
+          "ac": {
+            "available": true,
+            "price_per_kwh": 0.39,
+            "price_per_kwh_max": null,
+            "minimum_price": false,
+            "note": null
+          },
+          "source_url": "https://www.enbw.com/presse/enbw-sommer-preisaktion-laden-5-cent-rabatt.html",
+          "checked_at": "2026-12-19"
+        },
+        {
+          "valid_from": "2026-12-15",
+          "monthly_fee": 11.99,
           "price_per_kwh": 0.37,
           "price_per_kwh_max": null,
           "transaction_fee": null,
@@ -605,8 +639,8 @@
             "minimum_price": false,
             "note": null
           },
-          "source_url": null,
-          "checked_at": null
+          "source_url": "https://www.goingelectric.de/2026/12/01/news/enbw-laden-wird-ab-15-dezember-2-cent-pro-kwh-guenstiger/",
+          "checked_at": "2026-12-19"
         }
       ],
       "promotion": null,
@@ -622,6 +656,23 @@
         {
           "valid_from": null,
           "monthly_fee": 5.99,
+          "price_per_kwh": 0.46,
+          "price_per_kwh_max": null,
+          "transaction_fee": null,
+          "minimum_price": false,
+          "ac": {
+            "available": true,
+            "price_per_kwh": 0.46,
+            "price_per_kwh_max": null,
+            "minimum_price": false,
+            "note": null
+          },
+          "source_url": "https://www.enbw.com/presse/enbw-sommer-preisaktion-laden-5-cent-rabatt.html",
+          "checked_at": "2026-12-19"
+        },
+        {
+          "valid_from": "2026-12-15",
+          "monthly_fee": 5.99,
           "price_per_kwh": 0.44,
           "price_per_kwh_max": null,
           "transaction_fee": null,
@@ -633,8 +684,8 @@
             "minimum_price": false,
             "note": null
           },
-          "source_url": null,
-          "checked_at": null
+          "source_url": "https://www.goingelectric.de/2026/12/01/news/enbw-laden-wird-ab-15-dezember-2-cent-pro-kwh-guenstiger/",
+          "checked_at": "2026-12-19"
         }
       ],
       "promotion": null,
@@ -650,6 +701,23 @@
         {
           "valid_from": null,
           "monthly_fee": 0,
+          "price_per_kwh": 0.56,
+          "price_per_kwh_max": null,
+          "transaction_fee": null,
+          "minimum_price": false,
+          "ac": {
+            "available": true,
+            "price_per_kwh": 0.56,
+            "price_per_kwh_max": null,
+            "minimum_price": false,
+            "note": null
+          },
+          "source_url": "https://www.enbw.com/presse/enbw-sommer-preisaktion-laden-5-cent-rabatt.html",
+          "checked_at": "2026-12-19"
+        },
+        {
+          "valid_from": "2026-12-15",
+          "monthly_fee": 0,
           "price_per_kwh": 0.54,
           "price_per_kwh_max": null,
           "transaction_fee": null,
@@ -661,8 +729,8 @@
             "minimum_price": false,
             "note": null
           },
-          "source_url": null,
-          "checked_at": null
+          "source_url": "https://www.goingelectric.de/2026/12/01/news/enbw-laden-wird-ab-15-dezember-2-cent-pro-kwh-guenstiger/",
+          "checked_at": "2026-12-19"
         }
       ],
       "promotion": null,
