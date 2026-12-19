@@ -634,9 +634,9 @@
             "minimum_price": false,
             "note": "Preis je nach Ladesäule."
           },
-          "source_url": null,
-          "checked_at": null,
-          "checked_by": "ai"
+          "source_url": "https://www.elli.eco/de/privatkunden/produkte/ladetarife",
+          "checked_at": "2026-12-19",
+          "checked_by": "human"
         }
       ],
       "promotion": null,
