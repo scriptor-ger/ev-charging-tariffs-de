@@ -1136,6 +1136,70 @@
       "note": null
     },
     {
+      "id": "6349e642-d597-464c-85ae-a676b94ddf73",
+      "provider": "ionity",
+      "name": "Power 365",
+      "max_power_kw": null,
+      "pricing_model": "simple_kwh_v1",
+      "prices": [
+        {
+          "valid_from": null,
+          "monthly_fee": 10.0,
+          "price_per_kwh": 0.42,
+          "price_per_kwh_max": null,
+          "transaction_fee": null,
+          "minimum_price": false,
+          "ac": {
+            "available": false,
+            "price_per_kwh": null,
+            "price_per_kwh_max": null,
+            "minimum_price": false,
+            "note": null
+          },
+          "source_url": null,
+          "checked_at": null,
+          "checked_by": "ai"
+        }
+      ],
+      "promotion": null,
+      "note": {
+        "text": "Jahresabo: 119,99 € pro Jahr, hier auf den Monat umgerechnet.",
+        "target": "monthly"
+      }
+    },
+    {
+      "id": "6c6c3d77-efce-4ae9-87e1-4b95a90282dc",
+      "provider": "ionity",
+      "name": "Motion 365",
+      "max_power_kw": null,
+      "pricing_model": "simple_kwh_v1",
+      "prices": [
+        {
+          "valid_from": null,
+          "monthly_fee": 5.0,
+          "price_per_kwh": 0.53,
+          "price_per_kwh_max": null,
+          "transaction_fee": null,
+          "minimum_price": false,
+          "ac": {
+            "available": false,
+            "price_per_kwh": null,
+            "price_per_kwh_max": null,
+            "minimum_price": false,
+            "note": null
+          },
+          "source_url": null,
+          "checked_at": null,
+          "checked_by": "ai"
+        }
+      ],
+      "promotion": null,
+      "note": {
+        "text": "Jahresabo: 59,99 € pro Jahr, hier auf den Monat umgerechnet.",
+        "target": "monthly"
+      }
+    },
+    {
       "id": "63cecd89-ce82-56ef-ab11-6ed13ec985fb",
       "provider": "jet-strom",
       "name": "Ad-hoc",
