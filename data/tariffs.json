@@ -110,7 +110,7 @@
       "id": "939f523b-8710-5185-828e-101d1c2d0feb",
       "slug": "shell-recharge",
       "name": "Shell Recharge",
-      "pricing_url": "https://www.shell.de/laden/shell-recharge-e-deal.html",
+      "pricing_url": "https://www.shell.de/laden/ladetarife-fuer-ihr-elektroauto.html",
       "contact": null
     },
     {
@@ -1214,11 +1214,11 @@
             "price_per_kwh": null,
             "price_per_kwh_max": null,
             "minimum_price": false,
-            "note": "Kein AC-Laden im eigenen Netz."
+            "note": null
           },
-          "source_url": null,
-          "checked_at": null,
-          "checked_by": "ai"
+          "source_url": "https://www.jet.de/jetstrom",
+          "checked_at": "2026-12-19",
+          "checked_by": "human"
         }
       ],
       "promotion": null,
@@ -1378,6 +1378,10 @@
           "price_per_kwh_max": null,
           "transaction_fee": null,
           "minimum_price": false,
+          "dc_low_power": {
+            "max_power_kw": 99,
+            "price_per_kwh": 0.51
+          },
           "ac": {
             "available": true,
             "price_per_kwh": 0.46,
@@ -1385,9 +1389,9 @@
             "minimum_price": false,
             "note": null
           },
-          "source_url": null,
-          "checked_at": null,
-          "checked_by": "ai"
+          "source_url": "https://www.mvv.de/e-mobilitaet/emotion-app",
+          "checked_at": "2026-12-19",
+          "checked_by": "human"
         }
       ],
       "promotion": null,
@@ -1469,12 +1473,12 @@
             "available": true,
             "price_per_kwh": 0.52,
             "price_per_kwh_max": null,
-            "minimum_price": true,
-            "note": "0,52 € an Shell-Ladesäulen, ab 0,54 € im Roaming."
+            "minimum_price": false,
+            "note": null
           },
-          "source_url": null,
-          "checked_at": null,
-          "checked_by": "ai"
+          "source_url": "https://www.shell.de/laden/ladetarife-fuer-ihr-elektroauto.html",
+          "checked_at": "2026-12-19",
+          "checked_by": "human"
         }
       ],
       "promotion": null,
@@ -1501,12 +1505,12 @@
             "available": true,
             "price_per_kwh": 0.39,
             "price_per_kwh_max": null,
-            "minimum_price": true,
-            "note": "0,39 € an Shell-Ladesäulen, ab 0,54 € im Roaming."
+            "minimum_price": false,
+            "note": null
           },
-          "source_url": null,
-          "checked_at": null,
-          "checked_by": "ai"
+          "source_url": "https://www.shell.de/laden/ladetarife-fuer-ihr-elektroauto.html",
+          "checked_at": "2026-12-19",
+          "checked_by": "human"
         }
       ],
       "promotion": null,
