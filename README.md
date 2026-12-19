@@ -106,6 +106,24 @@ AC-Laden) oder `null` (unbekannt). Ist AC möglich, aber `price_ac` `null`, hän
 von der Ladesäule ab; `ac_footnote` erklärt das. `price_max` / `price_ac_max` sind bei einer
 Preisspanne der höchste Preis, sonst `null`.
 
+### Was in die Liste gehört
+
+Die Liste bildet bewusst nur ab, was für alle Kunden eines Tarifs gleich ist. Sonderfälle
+deckt die App ab: Wer einen abweichenden Vertrag hat, trägt dort eigene Preise ab einem Monat
+ein. Gezahlte Ladevorgänge speichert die App ohnehin mit ihren tatsächlichen Kosten.
+
+- **Ja:** der reguläre Preis, der im ganzen Netz des Anbieters gilt (Grundgebühr, DC, AC,
+  Transaktionsgebühr, Mindestpreis).
+- **Ja:** eine Preisänderung ab einem festen Tag, die für alle Kunden gilt – oder nur für
+  Verträge ab diesem Tag (`new_contracts_only`).
+- **Ja:** eine Aktion, die im ganzen Netz des Anbieters gilt, mit Beginn und Ende.
+- **Nein:** Preise nur an einzelnen Standorten oder in fremden Netzen, Cashback, Guthaben,
+  Prämien für Neukunden, Stichtage für ältere Verträge, die vom Tag der Änderung abweichen.
+  Ist so etwas wichtig, reicht ein kurzer Satz in `note`.
+- **Keine Nachrecherche:** Änderungen werden eingetragen, sobald sie angekündigt sind. Frühere
+  Preise werden nur nachgetragen, wenn eine offizielle Quelle sie mit Datum nennt.
+- **Im Zweifel nicht eintragen.** Ein fehlender Abschnitt ist besser als ein geratener.
+
 ### Regeln
 
 1. **Jede Preisänderung braucht eine offizielle Quelle.** `checked_at` darf nur gesetzt
@@ -263,6 +281,24 @@ prices take effect without a new release.
 charging) or `null` (unknown). If AC is possible but `price_ac` is `null`, the price depends on
 the charger; `ac_footnote` explains this. `price_max` / `price_ac_max` hold the highest price
 of a price range, otherwise `null`.
+
+### What belongs in the list
+
+The list deliberately covers only what is the same for all customers of a tariff. The app
+handles special cases: anyone with a different contract enters their own prices from a
+month there. The app stores charging sessions with their actual cost anyway.
+
+- **Yes:** the regular price that applies across the provider's whole network (monthly fee,
+  DC, AC, transaction fee, minimum price).
+- **Yes:** a price change from a fixed day that applies to all customers – or only to
+  contracts from that day (`new_contracts_only`).
+- **Yes:** a promotion that applies across the provider's whole network, with start and end.
+- **No:** prices only at individual sites or in other networks, cashback, credit, bonuses for
+  new customers, cut-off dates for older contracts that differ from the day of the change.
+  If such a rule matters, a short sentence in `note` is enough.
+- **No back-filling research:** changes are added once they are announced. Earlier prices are
+  only added if an official source names them with a date.
+- **When in doubt, leave it out.** A missing period is better than a guessed one.
 
 ### Rules
 
