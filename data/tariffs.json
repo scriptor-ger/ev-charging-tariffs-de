@@ -150,9 +150,9 @@
             "minimum_price": false,
             "note": null
           },
-          "source_url": null,
-          "checked_at": null,
-          "checked_by": "ai"
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/e-angebote/ladekarte/",
+          "checked_at": "2026-12-19",
+          "checked_by": "human"
         },
         {
           "valid_from": "2027-01-01",
