@@ -1395,24 +1395,31 @@
         {
           "valid_from": null,
           "monthly_fee": 0,
-          "price_per_kwh": 0.51,
+          "price_per_kwh": 0.5,
           "price_per_kwh_max": null,
           "transaction_fee": null,
           "minimum_price": false,
+          "dc_low_power": {
+            "max_power_kw": 99,
+            "price_per_kwh": 0.46
+          },
           "ac": {
             "available": true,
-            "price_per_kwh": 0.414,
+            "price_per_kwh": 0.41,
             "price_per_kwh_max": null,
             "minimum_price": false,
             "note": null
           },
-          "source_url": null,
-          "checked_at": null,
-          "checked_by": "ai"
+          "source_url": "https://www.mvv.de/e-mobilitaet/emotion-app",
+          "checked_at": "2026-12-20",
+          "checked_by": "human"
         }
       ],
       "promotion": null,
-      "note": null
+      "note": {
+        "text": "Gerundete Preise. Es gelten die Preise des Classic-Tarifs mit 10 Prozent Rabatt.",
+        "target": "price"
+      }
     },
     {
       "id": "f148faf8-866d-59ed-88db-87c656a24412",
@@ -1441,7 +1448,9 @@
         }
       ],
       "promotion": null,
-      "note": null
+      "note": null,
+      "ended_at": "2026-12-19",
+      "successor_id": null
     },
     {
       "id": "b59235b6-7661-578a-b611-b309b94742f7",
@@ -1592,20 +1601,20 @@
         {
           "valid_from": null,
           "monthly_fee": 0,
-          "price_per_kwh": 0.48,
+          "price_per_kwh": 0.46,
           "price_per_kwh_max": null,
           "transaction_fee": null,
           "minimum_price": false,
           "ac": {
             "available": true,
-            "price_per_kwh": 0.48,
+            "price_per_kwh": 0.46,
             "price_per_kwh_max": null,
             "minimum_price": false,
             "note": null
           },
-          "source_url": null,
-          "checked_at": null,
-          "checked_by": "ai"
+          "source_url": "https://www.yello.de/autostrom/unterwegs-laden/",
+          "checked_at": "2026-12-20",
+          "checked_by": "human"
         }
       ],
       "promotion": null,
