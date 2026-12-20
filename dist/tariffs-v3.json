@@ -1646,7 +1646,7 @@
       "provider": "Vattenfall InCharge",
       "tariff": "Attraktivpreis bei geringer Nachfrage",
       "bookable": true,
-      "ended_at": "2026-12-20",
+      "ended_at": "2026-12-19",
       "successor_id": "93b64c17-d4e7-565c-bb16-955d25dda7ae",
       "url": "https://incharge.vattenfall.de/fair-laden",
       "max_power_kw": null,
