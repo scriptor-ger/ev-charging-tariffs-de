@@ -354,7 +354,9 @@
         }
       ],
       "promotion": null,
-      "note": null
+      "note": null,
+      "ended_at": "2026-12-19",
+      "successor_id": null
     },
     {
       "id": "5226c02d-5873-5a82-a8f4-1a63da7bc6b1",
