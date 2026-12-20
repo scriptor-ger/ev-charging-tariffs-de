@@ -152,10 +152,9 @@ function statusTags(period) {
 
 function statusText(period) {
   if (period.checked_by === "human") {
-    return `Preise zuletzt am ${formatDate(period.checked_at)} von einem Menschen geprüft.`;
+    return `Diese Tarifdaten wurden zuletzt am ${formatDate(period.checked_at)} überprüft.`;
   }
-  const stand = period.checked_at ? ` Stand: ${formatDate(period.checked_at)}.` : "";
-  return `Preise per KI recherchiert, noch nicht von einem Menschen geprüft.${stand}`;
+  return "Diese Tarifdaten wurden von einer KI erfasst und noch nicht überprüft.";
 }
 
 function kw(value) { return `${value.toLocaleString("de-DE")} kW`; }
