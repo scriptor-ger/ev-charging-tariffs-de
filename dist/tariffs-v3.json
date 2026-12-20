@@ -1376,9 +1376,9 @@
           "price_ac_max": null,
           "ac_minimum_price": false,
           "ac_footnote": null,
-          "source_url": null,
-          "checked_at": null,
-          "checked_by": "ai"
+          "source_url": "https://www.maingau-energie.de/e-mobilitaet/autostrom/ladekarte-maingau",
+          "checked_at": "2026-12-20",
+          "checked_by": "human"
         }
       ]
     },
