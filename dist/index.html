@@ -267,7 +267,7 @@ fetch("tariffs-v3.json", { cache: "no-cache" })
     const periods = running.map(t => currentPeriod(t.prices));
     const human = periods.filter(p => p.checked_by === "human").length;
     document.getElementById("stats").innerHTML =
-      `<span class="tag human">${human} geprüft</span><span class="tag ai">${periods.length - human} per KI recherchiert</span>`;
+      `<span class="tag human">${human} geprüft</span><span class="tag ai">${periods.length - human} per KI erfasst</span>`;
     // Bei vielen offenen Prüfungen eingeklappt, damit die Liste nicht doppelt erscheint.
     const dueCount = running.filter(t => isDue(currentPeriod(t.prices))).length;
     document.getElementById("review-box").open = REVIEW_MODE || dueCount <= 10;

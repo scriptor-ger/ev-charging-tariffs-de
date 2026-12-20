@@ -86,7 +86,7 @@ Preisverlauf, und Apps wissen, welcher Preis in welchem Monat galt.
 | `ac` | AC-Laden (Normalladen), `null` wenn dazu nichts bekannt ist. Objekt mit `available` (`false` = kein AC-Laden möglich), `price_per_kwh` (AC-Preis pro kWh in €, `null` wenn der Preis von der Ladesäule abhängt), `price_per_kwh_max` (höchster AC-Preis bei einer Spanne, sonst `null`), `minimum_price` („ab“-Preis wie oben) und `note` (Hinweis oder `null`). Ohne festen AC-Preis ist `note` Pflicht. |
 | `source_url` | Offizielle Quelle, die die Preise dieses Abschnitts belegt. |
 | `checked_at` | Datum der letzten Prüfung anhand von `source_url` (JJJJ-MM-TT). |
-| `checked_by` | Wer den Abschnitt zuletzt erfasst oder geprüft hat: `"ai"` (per KI recherchiert) oder `"human"` (von einem Menschen geprüft, nur mit `checked_at`). Apps zeigen das an. |
+| `checked_by` | Wer den Abschnitt zuletzt erfasst oder geprüft hat: `"ai"` (per KI erfasst) oder `"human"` (von einem Menschen geprüft, nur mit `checked_at`). Apps zeigen das an. |
 
 Oben in der Datei steht `updated_at`. Es wird bei jeder Änderung auf das aktuelle Datum
 gesetzt und bestimmt die Revision der veröffentlichten Datei.
