@@ -174,7 +174,7 @@ Regelmäßiges Abgleichen mit den Preisseiten der Anbieter, direkt im Browser:
 3. Preise mit der offiziellen Seite vergleichen (Link „Quelle“).
 4. **Stimmt:** öffnet ein vorausgefülltes Issue. Quelle kontrollieren – es muss die offizielle
    Preisseite sein, auf der die Preise stehen – und absenden. Der Workflow „Prüfung eintragen“
-   setzt beim heutigen Preisabschnitt `checked_by` auf `human`, `checked_at` auf heute und die
+   setzt beim heutigen und bei angekündigten Preisabschnitten `checked_by` auf `human`, `checked_at` auf heute und die
    Quelle, veröffentlicht die Liste und schließt das Issue.
 5. **Weicht ab:** öffnet ein Issue „Abweichung“. Das wird von Hand übernommen.
 6. **Quelle falsch eingetragen?** Das Issue bearbeiten und den Link korrigieren; der Workflow trägt die neue Quelle ein.
@@ -382,7 +382,7 @@ Regular comparison with the providers' pricing pages, right in the browser:
 3. Compare the prices with the official page (link “Quelle”).
 4. **Stimmt** (correct): opens a prefilled issue. Check the source – it must be the official
    pricing page showing the prices – and submit. The workflow “Prüfung eintragen” sets
-   `checked_by` to `human`, `checked_at` to today and the source on the current price period,
+   `checked_by` to `human`, `checked_at` to today and the source on the current and any announced price periods,
    publishes the list and closes the issue.
 5. **Weicht ab** (differs): opens an issue “Abweichung”, which is handled by hand.
 6. **Wrong source?** Edit the issue and correct the link; the workflow records the new source.

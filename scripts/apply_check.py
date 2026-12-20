@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Trägt eine Prüfung aus einem Issue „Prüfung: Preise stimmen“ ein.
 
-Der heute geltende Preisabschnitt des Tarifs bekommt checked_by "human", checked_at = heute
-und die angegebene Quelle. Danach wird dist/ neu erzeugt. Aufgerufen vom Workflow
+Der heute geltende Preisabschnitt des Tarifs und alle angekündigten (die die Prüfseite mit
+anzeigt) bekommen checked_by "human", checked_at = heute und die angegebene Quelle. Danach wird dist/ neu erzeugt. Aufgerufen vom Workflow
 „Prüfung eintragen“, der vorher sicherstellt, dass die Meldung vom Eigentümer stammt.
 
 Eingabe: Text des Issues in der Umgebungsvariable ISSUE_BODY.
@@ -53,10 +53,13 @@ def main():
         fail("Die Quelle muss eine https-Adresse sein.")
 
     today = dt.date.today()
-    period = build.current_period(tariff["prices"], today)
-    period["source_url"] = source
-    period["checked_at"] = today.isoformat()
-    period["checked_by"] = "human"
+    current = build.current_period(tariff["prices"], today)
+    for period in tariff["prices"]:
+        announced = period.get("valid_from") and dt.date.fromisoformat(period["valid_from"]) > today
+        if period is current or announced:
+            period["source_url"] = source
+            period["checked_at"] = today.isoformat()
+            period["checked_by"] = "human"
     data["updated_at"] = today.isoformat()
 
     errors, _ = build.validate(data, today)
