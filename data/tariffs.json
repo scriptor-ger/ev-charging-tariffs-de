@@ -1227,7 +1227,7 @@
     {
       "id": "add99d36-367c-5b05-8ebf-dbb8cae61b4f",
       "provider": "maingau",
-      "name": "Autostrom Normal – DC Niedrigpreis",
+      "name": "Autostrom Normalpreis",
       "max_power_kw": null,
       "pricing_model": "simple_kwh_v1",
       "prices": [
@@ -1242,30 +1242,24 @@
             "available": true,
             "price_per_kwh": 0.52,
             "price_per_kwh_max": null,
-            "minimum_price": true,
-            "note": "Niedrigpreis. Standardpreis 0,72 €, Hochpreis 0,82 €."
+            "minimum_price": false,
+            "note": null
           },
           "source_url": null,
           "checked_at": null,
           "checked_by": "ai"
         }
       ],
-      "promotion": {
-        "name": "IONITY-Aktion: an allen IONITY-Schnellladern 0,59 €/kWh",
-        "valid_from": "2026-12-15",
-        "valid_until": "2027-01-14",
-        "monthly_fee": null,
-        "price_per_kwh": 0.59
-      },
+      "promotion": null,
       "note": {
-        "text": "Blockiergebühr beim DC-Laden: 0,10 € pro Minute ab 45 Minuten, höchstens 24 € pro Ladevorgang.",
-        "target": "price"
+        "text": "Gilt an Ladepunkten von Berliner Stadtwerke, JET Strom, Kaufland, Ladeverbund+, Lidl, MAINGAU, TankE, Vattenfall und weiteren. Blockiergebühr 0,10 € pro Minute ab 45 Minuten (DC) bzw. 180 Minuten (AC), höchstens 24 € pro Ladevorgang.",
+        "target": "tariff_name"
       }
     },
     {
       "id": "0ea7d223-fb6a-5577-b047-17cd7ccfbdc2",
       "provider": "maingau",
-      "name": "Autostrom Vorteil – DC Niedrigpreis",
+      "name": "Autostrom Vorteilspreis",
       "max_power_kw": null,
       "pricing_model": "simple_kwh_v1",
       "prices": [
@@ -1280,24 +1274,18 @@
             "available": true,
             "price_per_kwh": 0.42,
             "price_per_kwh_max": null,
-            "minimum_price": true,
-            "note": "Niedrigpreis. Standardpreis 0,62 €, Hochpreis 0,82 €."
+            "minimum_price": false,
+            "note": null
           },
           "source_url": null,
           "checked_at": null,
           "checked_by": "ai"
         }
       ],
-      "promotion": {
-        "name": "IONITY-Aktion: an allen IONITY-Schnellladern 0,49 €/kWh",
-        "valid_from": "2026-12-15",
-        "valid_until": "2027-01-14",
-        "monthly_fee": null,
-        "price_per_kwh": 0.49
-      },
+      "promotion": null,
       "note": {
-        "text": "Blockiergebühr beim DC-Laden: 0,10 € pro Minute ab 45 Minuten, höchstens 24 € pro Ladevorgang.",
-        "target": "price"
+        "text": "Nur für MAINGAU-Energiekunden. Gilt an Ladepunkten von Berliner Stadtwerke, JET Strom, Kaufland, Ladeverbund+, Lidl, MAINGAU, TankE, Vattenfall und weiteren. Blockiergebühr 0,10 € pro Minute ab 45 Minuten (DC) bzw. 180 Minuten (AC), höchstens 24 € pro Ladevorgang.",
+        "target": "tariff_name"
       }
     },
     {
@@ -1552,7 +1540,9 @@
         "monthly_fee": null,
         "price_per_kwh": 0.39
       },
-      "note": null
+      "note": null,
+      "ended_at": "2026-12-20",
+      "successor_id": "93b64c17-d4e7-565c-bb16-955d25dda7ae"
     },
     {
       "id": "93b64c17-d4e7-565c-bb16-955d25dda7ae",
@@ -1587,7 +1577,10 @@
         "monthly_fee": null,
         "price_per_kwh": 0.39
       },
-      "note": null
+      "note": {
+        "text": "An Standorten mit geringer Nachfrage ab 0,44 €.",
+        "target": "price"
+      }
     },
     {
       "id": "6bf7a152-2140-5825-8fe8-1bf95752d0a5",

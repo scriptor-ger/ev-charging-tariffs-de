@@ -1308,7 +1308,7 @@
       "id": "add99d36-367c-5b05-8ebf-dbb8cae61b4f",
       "provider_id": "72bb8f0f-9e61-58d4-aa39-a2072a26bf46",
       "provider": "MAINGAU",
-      "tariff": "Autostrom Normal – DC Niedrigpreis",
+      "tariff": "Autostrom Normalpreis",
       "bookable": true,
       "ended_at": null,
       "successor_id": null,
@@ -1316,17 +1316,10 @@
       "max_power_kw": null,
       "pricing_model": "simple_kwh_v1",
       "footnote": {
-        "text": "Blockiergebühr beim DC-Laden: 0,10 € pro Minute ab 45 Minuten, höchstens 24 € pro Ladevorgang.",
-        "target": "price"
+        "text": "Gilt an Ladepunkten von Berliner Stadtwerke, JET Strom, Kaufland, Ladeverbund+, Lidl, MAINGAU, TankE, Vattenfall und weiteren. Blockiergebühr 0,10 € pro Minute ab 45 Minuten (DC) bzw. 180 Minuten (AC), höchstens 24 € pro Ladevorgang.",
+        "target": "tariff_name"
       },
-      "promotion": {
-        "name": "IONITY-Aktion: an allen IONITY-Schnellladern 0,59 €/kWh",
-        "valid_from": "2026-12-15",
-        "valid_until": "2027-01-14",
-        "monthly": null,
-        "price": 0.59,
-        "price_ac": null
-      },
+      "promotion": null,
       "prices": [
         {
           "valid_from": null,
@@ -1342,8 +1335,8 @@
           "ac_available": true,
           "price_ac": 0.52,
           "price_ac_max": null,
-          "ac_minimum_price": true,
-          "ac_footnote": "Niedrigpreis. Standardpreis 0,72 €, Hochpreis 0,82 €.",
+          "ac_minimum_price": false,
+          "ac_footnote": null,
           "source_url": null,
           "checked_at": null,
           "checked_by": "ai"
@@ -1354,7 +1347,7 @@
       "id": "0ea7d223-fb6a-5577-b047-17cd7ccfbdc2",
       "provider_id": "72bb8f0f-9e61-58d4-aa39-a2072a26bf46",
       "provider": "MAINGAU",
-      "tariff": "Autostrom Vorteil – DC Niedrigpreis",
+      "tariff": "Autostrom Vorteilspreis",
       "bookable": true,
       "ended_at": null,
       "successor_id": null,
@@ -1362,17 +1355,10 @@
       "max_power_kw": null,
       "pricing_model": "simple_kwh_v1",
       "footnote": {
-        "text": "Blockiergebühr beim DC-Laden: 0,10 € pro Minute ab 45 Minuten, höchstens 24 € pro Ladevorgang.",
-        "target": "price"
+        "text": "Nur für MAINGAU-Energiekunden. Gilt an Ladepunkten von Berliner Stadtwerke, JET Strom, Kaufland, Ladeverbund+, Lidl, MAINGAU, TankE, Vattenfall und weiteren. Blockiergebühr 0,10 € pro Minute ab 45 Minuten (DC) bzw. 180 Minuten (AC), höchstens 24 € pro Ladevorgang.",
+        "target": "tariff_name"
       },
-      "promotion": {
-        "name": "IONITY-Aktion: an allen IONITY-Schnellladern 0,49 €/kWh",
-        "valid_from": "2026-12-15",
-        "valid_until": "2027-01-14",
-        "monthly": null,
-        "price": 0.49,
-        "price_ac": null
-      },
+      "promotion": null,
       "prices": [
         {
           "valid_from": null,
@@ -1388,8 +1374,8 @@
           "ac_available": true,
           "price_ac": 0.42,
           "price_ac_max": null,
-          "ac_minimum_price": true,
-          "ac_footnote": "Niedrigpreis. Standardpreis 0,62 €, Hochpreis 0,82 €.",
+          "ac_minimum_price": false,
+          "ac_footnote": null,
           "source_url": null,
           "checked_at": null,
           "checked_by": "ai"
@@ -1660,8 +1646,8 @@
       "provider": "Vattenfall InCharge",
       "tariff": "Attraktivpreis bei geringer Nachfrage",
       "bookable": true,
-      "ended_at": null,
-      "successor_id": null,
+      "ended_at": "2026-12-20",
+      "successor_id": "93b64c17-d4e7-565c-bb16-955d25dda7ae",
       "url": "https://incharge.vattenfall.de/fair-laden",
       "max_power_kw": null,
       "pricing_model": "simple_kwh_v1",
@@ -1708,7 +1694,10 @@
       "url": "https://incharge.vattenfall.de/fair-laden",
       "max_power_kw": null,
       "pricing_model": "simple_kwh_v1",
-      "footnote": null,
+      "footnote": {
+        "text": "An Standorten mit geringer Nachfrage ab 0,44 €.",
+        "target": "price"
+      },
       "promotion": {
         "name": "Weihnachtsaktion: 0,39 €/kWh an Schnellladern ab 50 kW an Netto-Märkten, nicht im Roaming",
         "valid_from": "2026-12-14",
