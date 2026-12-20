@@ -576,7 +576,7 @@
             "price_per_kwh": 0.5,
             "price_per_kwh_max": null,
             "minimum_price": false,
-            "note": "Preis an E.ON-Ladesäulen."
+            "note": null
           },
           "source_url": "https://www.eon.de/de/pk/e-mobility/unterwegs.html",
           "checked_at": "2026-12-19",
@@ -980,7 +980,7 @@
             "price_per_kwh": null,
             "price_per_kwh_max": null,
             "minimum_price": false,
-            "note": "Kein AC-Laden im eigenen Netz."
+            "note": null
           },
           "source_url": "https://www.fastnedcharging.com/de/laden/tarife",
           "checked_at": "2026-12-19",
@@ -1009,7 +1009,7 @@
             "price_per_kwh": null,
             "price_per_kwh_max": null,
             "minimum_price": false,
-            "note": "Kein AC-Laden im eigenen Netz."
+            "note": null
           },
           "source_url": null,
           "checked_at": null,
@@ -1538,7 +1538,7 @@
             "price_per_kwh": 0.47,
             "price_per_kwh_max": null,
             "minimum_price": false,
-            "note": "Preis im eigenen Netz."
+            "note": null
           },
           "source_url": null,
           "checked_at": null,
@@ -1573,7 +1573,7 @@
             "price_per_kwh": 0.47,
             "price_per_kwh_max": null,
             "minimum_price": false,
-            "note": "Preis im eigenen Netz."
+            "note": null
           },
           "source_url": null,
           "checked_at": null,

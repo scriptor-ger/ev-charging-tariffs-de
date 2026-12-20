@@ -130,6 +130,8 @@ ein. Gezahlte Ladevorgänge speichert die App ohnehin mit ihren tatsächlichen K
 - **Nein:** Preise nur an einzelnen Standorten oder in fremden Netzen, Cashback, Guthaben,
   Prämien für Neukunden, Stichtage für ältere Verträge, die vom Tag der Änderung abweichen.
   Ist so etwas wichtig, reicht ein kurzer Satz in `note`.
+- **Kein Hinweis zum eigenen Netz:** Alle Preise gelten im Netz des Anbieters, „kein AC“
+  heißt kein AC im eigenen Netz. Das wird nicht bei einzelnen Tarifen erklärt.
 - **Keine Nachrecherche:** Änderungen werden eingetragen, sobald sie angekündigt sind. Frühere
   Preise werden nur nachgetragen, wenn eine offizielle Quelle sie mit Datum nennt.
 - **Im Zweifel nicht eintragen.** Ein fehlender Abschnitt ist besser als ein geratener.
@@ -338,6 +340,8 @@ month there. The app stores charging sessions with their actual cost anyway.
 - **No:** prices only at individual sites or in other networks, cashback, credit, bonuses for
   new customers, cut-off dates for older contracts that differ from the day of the change.
   If such a rule matters, a short sentence in `note` is enough.
+- **No note about the own network:** all prices apply in the provider's network, and “no AC”
+  means no AC in the own network. This is not explained for individual tariffs.
 - **No back-filling research:** changes are added once they are announced. Earlier prices are
   only added if an official source names them with a date.
 - **When in doubt, leave it out.** A missing period is better than a guessed one.
