@@ -329,28 +329,6 @@
           "source_url": null,
           "checked_at": null,
           "checked_by": "ai"
-        },
-        {
-          "valid_from": "2027-01-01",
-          "monthly_fee": 0,
-          "price_per_kwh": 0.76,
-          "price_per_kwh_max": null,
-          "transaction_fee": null,
-          "minimum_price": false,
-          "dc_low_power": {
-            "max_power_kw": 50,
-            "price_per_kwh": 0.66
-          },
-          "ac": {
-            "available": true,
-            "price_per_kwh": 0.56,
-            "price_per_kwh_max": null,
-            "minimum_price": false,
-            "note": null
-          },
-          "source_url": "https://www.aral.de/de/global/retail/pulse/tarife-bezahlmethoden.html",
-          "checked_at": null,
-          "checked_by": "ai"
         }
       ],
       "promotion": null,
